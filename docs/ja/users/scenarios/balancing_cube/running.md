@@ -17,7 +17,7 @@ dry-run にもストアパスは必要ですが、ストアやシミュレータ
 
 ## 保持・外乱試験の改定案を試す
 
-[改定要求と草案ストアの準備手順](https://github.com/hirototamura/one-piece/blob/17f1b5ae02cd98fbb7ee35819283e40fd20265dd/docs/ja/cube_hold_disturbance_change.md)を含む One Piece のチェックアウトと評価器を使います。凍結設計のコマンドに、別途準備した草案ストア、新しい実行 ID、`--set ssot.snapshot_revision=hold-disturbance-draft-20261129-1` を指定します。`validation/result.json` で解放・外乱試験の判定を確認します。この草案では、数値モデルの頂点000に対するスクリーニングと検証に改定案の評価区間を使います。
+[改定要求と草案ストアの準備手順](https://github.com/hirototamura/one-piece/blob/cc8ce405ca44ec55ee7e54119871a915affb62b1/docs/ja/cube_hold_disturbance_change.md)を含む One Piece のチェックアウトと評価器を使います。凍結設計のコマンドに、別途準備した草案ストア、新しい実行 ID、`--set ssot.snapshot_revision=hold-disturbance-draft-20261129-2` を指定します。`validation/result.json` で解放・外乱試験の判定を確認します。数値モデルの頂点000に対するスクリーニングと検証には同じ評価区間を使います。外乱ありの両条件では3.00 sにトルクを加え、支持を維持できた場合は6.00 sまで実行します。
 
 ## Isaac の証拠を準備する
 

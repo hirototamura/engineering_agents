@@ -17,7 +17,7 @@ To search, select `--design-mode llm` with a reachable service and explicit budg
 
 ## Preview the proposed hold and disturbance tests
 
-Use the One Piece checkout and evaluator that contain the [change request and preview setup](https://github.com/hirototamura/one-piece/blob/17f1b5ae02cd98fbb7ee35819283e40fd20265dd/docs/en/cube_hold_disturbance_change.md). Run the frozen design command with the isolated preview store, a new run ID, and `--set ssot.snapshot_revision=hold-disturbance-draft-20261129-1`. Check the scored release and pulse cases in `validation/result.json`. The preview uses the proposed windows for both screening and validation on the numerical corner-000 model.
+Use the One Piece checkout and evaluator that contain the [change request and preview setup](https://github.com/hirototamura/one-piece/blob/cc8ce405ca44ec55ee7e54119871a915affb62b1/docs/en/cube_hold_disturbance_change.md). Run the frozen design command with the isolated preview store, a new run ID, and `--set ssot.snapshot_revision=hold-disturbance-draft-20261129-2`. Check the scored release and pulse cases in `validation/result.json`. Screening and validation use the same windows on the numerical corner-000 model. Both disturbance trials apply torque at 3.00 s and run to 6.00 s if they maintain support.
 
 ## Prepare Isaac evidence
 
