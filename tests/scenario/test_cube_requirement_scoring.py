@@ -112,3 +112,44 @@ def test_memory_does_not_choose_legacy_positive_score_as_new_contract_best(tmp_p
     best = [r for r in items if "best_measured_score" in r["selection_reasons"]]
     assert len(best) == 1
     assert best[0]["measured_feedback"]["score"] == -.2
+
+
+def test_event_window_matrix_and_rollout_keep_applied_profile_and_score_to_its_end(snapshot, monkeypatch):
+    from environment.mujoco import backend
+    from onepiece import cube_scoring
+    if not hasattr(cube_scoring, "hold_case_measurements"):
+        pytest.skip("The proposed event window requires the One Piece hold-disturbance change")
+    from copy import deepcopy
+    from scenario.balancing_cube.design import trial_matrix
+
+    draft = deepcopy(snapshot)
+    contract = draft["contract"]
+    partition = draft["plan"]["validation"]
+    a, b = partition["conditions"]
+    partition["domains"] = partition["domains"][:1]
+    partition["seeds"] = partition["seeds"][:1]
+    partition["conditions"] = [{"id": "unforced", "disturbances": []}, a, b]
+    contract["screening"].update(required_duration_s=3,
+        hold_window={"profiles": {c["id"]: c["disturbances"][0] for c in (a, b)}})
+    hold = next(r for r in contract["requirement_scoring"]["rules"] if r["requirement_ref"]["id"] == "R-HOLD")
+    hold["limit"] = 3
+
+    trials = trial_matrix(draft["model"], draft, "candidate", "validation")
+    assert [trial["case"]["duration_s"] for trial in trials] == pytest.approx([3., 5.70, 6.21])
+
+    def duration_aware_rollout(config, case, _controller):
+        period = config["physics"]["control_period_s"]
+        rows = [{"time_s": i * period, "tilt_total_deg": 1., "pivot_displacement_mm": 1.}
+                for i in range(round(case["duration_s"] / period) + 1)]
+        return {"rows": rows, "frames": [], "metadata": {}, "summary": {
+            "status": "completed", "simulated_duration_s": rows[-1]["time_s"],
+            "peak_tilt_deg": 25., "peak_pivot_displacement_mm": 25.}}
+
+    monkeypatch.setattr(backend, "native_rollout", duration_aware_rollout)
+    adapter = BalancingCubeAdapter(draft)
+    compiled = adapter.compile({"id": "candidate", "family": "reference", "hypothesis": "exercise the hold-window protocol"})
+    result = adapter.rollout(compiled, stage="validation")
+    assert result["all_screening_passed"]
+    assert [r["disturbances"] for r in result["records"]] == [[], a["disturbances"], b["disturbances"]]
+    assert all(r["summary"]["peak_tilt_deg"] == 1 for r in result["records"])
+    assert all(all(rule["passed"] for rule in r["screening"]) for r in result["records"])

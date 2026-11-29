@@ -15,6 +15,10 @@ dry-run にもストアパスは必要ですが、ストアやシミュレータ
 
 探索は接続可能なサービスと `--design-mode llm` を選び、たとえば `--iterate 3 --set iteration.max_candidates=8 --set iteration.max_wall_s=900` で予算を明示します。`--backend mjx_gpu` は準備済み GPU 環境で使います。選択候補と[検証状態](results.md)を確認してください。CPU 実行が完了しても、選択は暫定のままの場合があります。
 
+## 保持・外乱試験の改定案を試す
+
+[改定要求と草案ストアの準備手順](https://github.com/hirototamura/one-piece/blob/17f1b5ae02cd98fbb7ee35819283e40fd20265dd/docs/ja/cube_hold_disturbance_change.md)を含む One Piece のチェックアウトと評価器を使います。凍結設計のコマンドに、別途準備した草案ストア、新しい実行 ID、`--set ssot.snapshot_revision=hold-disturbance-draft-20261129-1` を指定します。`validation/result.json` で解放・外乱試験の判定を確認します。この草案では、数値モデルの頂点000に対するスクリーニングと検証に改定案の評価区間を使います。
+
 ## Isaac の証拠を準備する
 
 Isaac は別の測定キャンペーンです。export は Engineering Agents 環境で、convert と audit は明示した Isaac Python で動きます。下の `GPU-REPLACE_WITH_ALLOCATED_UUID` は今回に割り当てられた GPU 1 台の UUID に置き換えます。convert には UUID 指定、pilot と batch には見える CUDA GPU がちょうど 1 台であることも必要です。batch は GPU の同一性も確認します。

@@ -120,6 +120,8 @@ def compile_controller(proposal, snapshot):
 
 def trial_matrix(config, snapshot, candidate_id, stage="exploration"):
     partition = snapshot["plan"][stage]
+    contract = snapshot["contract"]
+    screening = contract["screening"]
     keys, result = set(), []
     for domain in partition["domains"]:
         cfg = copy.deepcopy(config)
@@ -129,6 +131,11 @@ def trial_matrix(config, snapshot, candidate_id, stage="exploration"):
         cfg.setdefault("contact", {}).update({key: domain[key] for key in ("sliding_friction", "corner_radius_m")})
         cfg.setdefault("sensing", {})["control_delay_s"] = domain["control_delay_s"]
         for condition in partition["conditions"]:
+            duration = screening["required_duration_s"]
+            if "hold_window" in screening:
+                from onepiece.cube_scoring import hold_window
+                _, duration = hold_window(contract, condition.get("disturbances"),
+                                          control_period_s=cfg["physics"]["control_period_s"])
             for seed in partition["seeds"]:
                 key = (domain["id"], condition["id"], seed)
                 if key in keys:
@@ -136,7 +143,7 @@ def trial_matrix(config, snapshot, candidate_id, stage="exploration"):
                 keys.add(key)
                 case = copy.deepcopy(condition)
                 case.update(id=candidate_id + "--" + "--".join(map(str, key)), seed=seed,
-                            duration_s=snapshot["contract"]["screening"]["required_duration_s"])
+                            duration_s=duration)
                 result.append({"config": cfg, "case": case, "key": key})
     if not result:
         raise ValueError("Frozen trial matrix is empty")

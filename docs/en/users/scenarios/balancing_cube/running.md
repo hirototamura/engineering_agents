@@ -15,6 +15,10 @@ Dry-run requires a store path but does not establish that the store or simulator
 
 To search, select `--design-mode llm` with a reachable service and explicit budgets, for example `--iterate 3 --set iteration.max_candidates=8 --set iteration.max_wall_s=900`. Use `--backend mjx_gpu` only in the prepared GPU environment. Inspect the selected candidate and [verification status](results.md); a completed CPU run can still select only a provisional design.
 
+## Preview the proposed hold and disturbance tests
+
+Use the One Piece checkout and evaluator that contain the [change request and preview setup](https://github.com/hirototamura/one-piece/blob/17f1b5ae02cd98fbb7ee35819283e40fd20265dd/docs/en/cube_hold_disturbance_change.md). Run the frozen design command with the isolated preview store, a new run ID, and `--set ssot.snapshot_revision=hold-disturbance-draft-20261129-1`. Check the scored release and pulse cases in `validation/result.json`. The preview uses the proposed windows for both screening and validation on the numerical corner-000 model.
+
 ## Prepare Isaac evidence
 
 Isaac is a separate measured campaign path. Export uses the Engineering Agents environment; convert and audit use the explicitly selected Isaac Python. Replace `GPU-REPLACE_WITH_ALLOCATED_UUID` below with the UUID of one GPU allocated to your run. Conversion requires this UUID selection; pilot and batch also require exactly one visible CUDA GPU (batch checks its identity).
