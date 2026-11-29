@@ -112,3 +112,86 @@ def test_memory_does_not_choose_legacy_positive_score_as_new_contract_best(tmp_p
     best = [r for r in items if "best_measured_score" in r["selection_reasons"]]
     assert len(best) == 1
     assert best[0]["measured_feedback"]["score"] == -.2
+
+
+def test_event_window_matrix_and_rollout_keep_applied_profile_and_score_to_its_end(snapshot, monkeypatch):
+    from environment.mujoco import backend
+    from onepiece import cube_scoring
+    if not hasattr(cube_scoring, "hold_case_measurements"):
+        pytest.skip("The proposed event window requires the One Piece hold-disturbance change")
+    from copy import deepcopy
+    from scenario.balancing_cube.design import trial_matrix
+
+    draft = deepcopy(snapshot)
+    contract = draft["contract"]
+    partition = draft["plan"]["validation"]
+    a, b = partition["conditions"]
+    for condition in (a, b):
+        condition["disturbances"][0]["start_s"] = 3.
+    partition["domains"] = partition["domains"][:1]
+    partition["seeds"] = partition["seeds"][:1]
+    partition["conditions"] = [{"id": "unforced", "disturbances": []}, a, b]
+    contract["screening"].update(required_duration_s=3,
+        hold_window={"profiles": {c["id"]: c["disturbances"][0] for c in (a, b)},
+                     "require_exact_control_tick": True})
+    hold = next(r for r in contract["requirement_scoring"]["rules"] if r["requirement_ref"]["id"] == "R-HOLD")
+    hold["limit"] = 3
+
+    trials = trial_matrix(draft["model"], draft, "candidate", "validation")
+    assert [trial["case"]["duration_s"] for trial in trials] == [3., 6., 6.]
+    assert [trial["case"]["disturbances"][0]["start_s"] for trial in trials[1:]] == [3., 3.]
+
+    def duration_aware_rollout(config, case, _controller):
+        period = config["physics"]["control_period_s"]
+        rows = [{"time_s": i * period, "tilt_total_deg": 1., "pivot_displacement_mm": 1.}
+                for i in range(round(case["duration_s"] / period) + 1)]
+        return {"rows": rows, "frames": [], "metadata": {}, "summary": {
+            "status": "completed", "simulated_duration_s": rows[-1]["time_s"],
+            "peak_tilt_deg": 25., "peak_pivot_displacement_mm": 25.}}
+
+    monkeypatch.setattr(backend, "native_rollout", duration_aware_rollout)
+    adapter = BalancingCubeAdapter(draft)
+    compiled = adapter.compile({"id": "candidate", "family": "reference", "hypothesis": "exercise the hold-window protocol"})
+    result = adapter.rollout(compiled, stage="validation")
+    assert result["all_screening_passed"]
+    assert [r["disturbances"] for r in result["records"]] == [[], a["disturbances"], b["disturbances"]]
+    assert all(r["summary"]["peak_tilt_deg"] == 1 for r in result["records"])
+    assert all(all(rule["passed"] for rule in r["screening"]) for r in result["records"])
+
+
+def test_native_pulses_start_at_three_seconds_and_run_to_six(snapshot, monkeypatch):
+    mujoco = pytest.importorskip("mujoco")
+    from environment.mujoco.backend import native_rollout
+    from onepiece import cube_scoring
+    if not hasattr(cube_scoring, "hold_window"):
+        pytest.skip("The disturbance protocol requires the One Piece hold-disturbance change")
+
+    conditions = snapshot["plan"]["validation"]["conditions"]
+    profiles = {c["id"]: {**c["disturbances"][0], "start_s": 3.} for c in conditions}
+    contract = {"screening": {"required_duration_s": 3.,
+                "hold_window": {"profiles": profiles, "require_exact_control_tick": True}}}
+    config = snapshot["reference_model"]
+    step = mujoco.mj_step
+    applied = []
+
+    def record_torque(model, data):
+        cube = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "cube")
+        torque = data.xfrc_applied[cube, 3:]
+        if torque.any():
+            applied.append((data.time, torque.tolist()))
+        step(model, data)
+
+    monkeypatch.setattr(mujoco, "mj_step", record_torque)
+    for condition in conditions:
+        pulse = profiles[condition["id"]]
+        _, end = cube_scoring.hold_window(
+            contract, [pulse], control_period_s=config["physics"]["control_period_s"])
+        applied.clear()
+        case = {**condition, "duration_s": end, "disturbances": [pulse]}
+        result = native_rollout(config, case, snapshot["controller"], capture=False)
+        assert result["summary"]["status"] == "completed"
+        assert result["summary"]["simulated_duration_s"] == pytest.approx(6., abs=1e-9)
+        physics_step = config["physics"]["timestep_s"]
+        expected = [3. + i * physics_step for i in range(round(pulse["duration_s"] / physics_step))]
+        assert [time for time, _ in applied] == pytest.approx(expected, abs=1e-9)
+        assert all(torque == pulse["torque_world_nm"] for _, torque in applied)

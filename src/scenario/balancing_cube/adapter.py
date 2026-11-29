@@ -108,21 +108,28 @@ class BalancingCubeAdapter:
         check_deadline("gpu_batch_completion")
         records = []
         for i, (trial, native) in enumerate(zip(trials, cpu)):
+            contract = self.snapshot["contract"]
+            event_window = "hold_window" in contract["screening"]
+            protocol = {"disturbances": trial["case"]["disturbances"]} if event_window else {}
             if requirement_mode(self.snapshot):
-                from onepiece.cube_scoring import hold_measurements
-                options = {"duration_s": self.snapshot["contract"]["screening"]["required_duration_s"],
-                           "control_period_s": trial["config"]["physics"]["control_period_s"]}
-                native["summary"].update(hold_measurements(native, **options))
-                if gpu["state"] == "completed":
-                    other = gpu["results"][i]
-                    other["summary"].update(hold_measurements(other, **options))
+                period = trial["config"]["physics"]["control_period_s"]
+                paired = (native, gpu["results"][i]) if gpu["state"] == "completed" else (native,)
+                for rollout in paired:
+                    if event_window:
+                        from onepiece.cube_scoring import cube_scoring_measurements
+                        values = cube_scoring_measurements({**rollout, **protocol}, contract, control_period_s=period)
+                    else:
+                        from onepiece.cube_scoring import hold_measurements
+                        values = hold_measurements(rollout, duration_s=contract["screening"]["required_duration_s"],
+                                                   control_period_s=period)
+                    rollout["summary"].update(values)
             record = {"run_id": trial["case"]["id"], "domain_id": trial["key"][0],
                       "condition_id": trial["key"][1], "seed": trial["key"][2],
                       "summary": native["summary"], "rows": native["rows"], "frames": native["frames"],
                       "backend": native["metadata"], "evaluation_summary_source": "native_cpu_reference",
                       "screening": screening(native["summary"], self.snapshot["contract"]),
                       "physics_timestep_s": trial["config"]["physics"]["timestep_s"],
-                      "gpu_state": gpu["state"], "physical_verified": False}
+                      "gpu_state": gpu["state"], "physical_verified": False, **protocol}
             if gpu["state"] == "completed":
                 record["gpu_summary"] = gpu["results"][i]["summary"]
                 record["paired_metrics"] = paired_metrics(native, gpu["results"][i], self.snapshot["contract"],
