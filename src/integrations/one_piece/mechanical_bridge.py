@@ -102,6 +102,17 @@ class MechanicalBridge:
         snapshot["test_case_refs"] = {r["data"]["stage"]: {"id": r["id"], "revision": r["revision"]}
                                       for r in all_records if r["kind"] == "test_case"
                                       and r["data"].get("snapshot_ref") == inherited_model}
+        if "numerical_test_case_refs" in snapshot:
+            cases = snapshot["numerical_test_case_refs"]
+            if set(cases) != {"exploration", "validation"}:
+                raise ValueError("Frozen numerical test case references must cover both stages")
+            for stage, reference in cases.items():
+                test = by_ref.get((reference["id"], reference["revision"]))
+                if (test is None or test["kind"] != "test_case" or test["data"].get("stage") != stage
+                        or test["data"].get("snapshot_ref") != snapshot["source_snapshot_ref"]
+                        or test["data"].get("test_matrix") != snapshot["plan"][stage]):
+                    raise ValueError("Missing/mismatched frozen numerical test case")
+            snapshot["test_case_refs"] = cases
         snapshot["run_policy"] = {"fixed_timestep": True, "half_step_adjudication": False,
                                   "control_changes_require_new_campaign": True,
                                   "simultaneous_changes_require_2x2": True,

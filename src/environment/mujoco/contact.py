@@ -100,6 +100,9 @@ class ContactPlant(Plant):
 
     def contact_observation(self):
         force, slip, count = 0.0, 0.0, 0
+        loaded, target_loaded = 0, False
+        floor = self.model.geom("floor_contact").id
+        target = self.model.geom(f"corner_{self.cfg.get('fixture_corner', '000')}").id
         for i in range(self.data.ncon):
             contact = self.data.contact[i]
             # Skip inactive candidate contacts outside the solver's contact margin.
@@ -110,6 +113,10 @@ class ContactPlant(Plant):
                 continue
             wrench = np.zeros(6)
             mujoco.mj_contactForce(self.model, self.data, i, wrench)
+            geoms = (contact.geom1, contact.geom2)
+            if wrench[0] > 1e-4 and floor in geoms:
+                loaded += 1
+                target_loaded |= target in geoms
             force += max(0.0, float(wrench[0]))
             count += 1
             # Contact-point velocity on the cube, projected into the floor tangent.
@@ -120,6 +127,7 @@ class ContactPlant(Plant):
             tangent = point_velocity - normal * (normal @ point_velocity)
             slip = max(slip, float(np.linalg.norm(tangent)))
         return {"contact_count": count, "normal_force_n": force,
+                "target_support_active": target_loaded and loaded == 1,
                 "slip_speed_m_s": slip,
                 "pivot_displacement_mm": float(np.linalg.norm(self.data.xpos[self.body, :2])*1000)}
 
