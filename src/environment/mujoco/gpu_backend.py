@@ -27,7 +27,7 @@ ROW_FIELDS = ["time_s", "tilt_x_deg", "tilt_y_deg", "tilt_total_deg",
               "normal_force_n", "slip_speed_m_s", "pivot_displacement_mm",
               "absolute_mechanical_work_j", "measured_tilt_x_deg", "measured_tilt_y_deg",
               "torque_limited", "speed_governor_active", "continuous_torque_exceeded",
-              "torque_budget_x_nm", "torque_budget_y_nm", "torque_budget_z_nm"]
+              "torque_budget_x_nm", "torque_budget_y_nm", "torque_budget_z_nm", "target_support_active"]
 SUMMARY_FIELDS = ["simulated_duration_s", "initial_tilt_deg", "peak_tilt_deg",
                   "final_1s_tilt_rms_deg", "final_1s_yaw_rate_rms_deg_s",
                   "peak_wheel_rpm", "peak_motor_torque_nm", "peak_contact_force_n",
@@ -110,7 +110,7 @@ def _controller_values(controller):
 
 
 @lru_cache(maxsize=32)
-def _runner(substeps, control_steps, history_size, cube, wheel_dofs, wheel_qpos):
+def _runner(substeps, control_steps, history_size, cube, wheel_dofs, wheel_qpos, floor, target):
     jax, jp, mjx, support = _imports()
     wd, wq = jp.array(wheel_dofs), jp.array(wheel_qpos)
     deg = 180 / jp.pi
@@ -144,7 +144,10 @@ def _runner(substeps, control_steps, history_size, cube, wheel_dofs, wheel_qpos)
         tangent = velocity-jp.sum(velocity*normals, axis=1)[:, None]*normals
         loaded = normal_force>1e-8
         slip = jp.max(jp.where(loaded, jp.linalg.norm(tangent, axis=1), 0))
-        return rotation, tilt, angle, omega, wheels, jp.sum(loaded), jp.sum(normal_force), slip, jp.linalg.norm(data.xpos[cube, :2])*1000
+        geoms = data._impl.contact.geom[indices]
+        loaded_floor = (normal_force > 1e-4) & jp.any(geoms == floor, axis=1)
+        supported = jp.any(loaded_floor & jp.any(geoms == target, axis=1)) & (jp.sum(loaded_floor) == 1)
+        return rotation, tilt, angle, omega, wheels, jp.sum(loaded), jp.sum(normal_force), slip, jp.linalg.norm(data.xpos[cube, :2])*1000, supported
 
     def trajectory(model, initial_data, parameters, noises, external, gain, yaw_gain):
         # put_data uses int32 contact indices; x64 MJX forward emits int64 indices.
@@ -159,7 +162,7 @@ def _runner(substeps, control_steps, history_size, cube, wheel_dofs, wheel_qpos)
             data, history, alive, status, stop, no_contact, slip_time, work, counts = carry
             tick, noise, pulse = tick_inputs
             data = mjx.forward(model, data)
-            rotation, tilt, angle, omega, wheels, ncontact, force, slip, drift = observe(model, data)
+            rotation, tilt, angle, omega, wheels, ncontact, force, slip, drift, supported = observe(model, data)
             sample = jp.concatenate((tilt, omega))+noise
             history = jp.where(tick==0, jp.broadcast_to(sample, history.shape),
                                jp.concatenate((history[1:], sample[None]), axis=0))
@@ -186,7 +189,8 @@ def _runner(substeps, control_steps, history_size, cube, wheel_dofs, wheel_qpos)
             can_advance = alive & (reason==0)
             row = jp.concatenate((jp.array([tick*parameters[6]]), tilt*deg, angle[None], omega*deg,
                                   wheels*30/jp.pi, applied, jp.array([ncontact, force, slip, drift, work]),
-                                  measured[:2]*deg, jp.array([limited, jp.any(blocked), continuous]), budget))
+                                  measured[:2]*deg, jp.array([limited, jp.any(blocked), continuous]), budget,
+                                  supported[None]))
 
             def physics_tick(state, _):
                 current, delta_work, delta_counts = state
@@ -350,8 +354,10 @@ def run_batch(configs, cases, controller, require_gpu=True, duration_s=None, sel
     rotor_ids = [mujoco.mj_name2id(cpu_models[0], mujoco.mjtObj.mjOBJ_JOINT, f"rotor_{i}") for i in range(3)]
     wheel_dofs = tuple(int(x) for x in cpu_models[0].jnt_dofadr[rotor_ids])
     wheel_qpos = tuple(int(x) for x in cpu_models[0].jnt_qposadr[rotor_ids])
-    runner = _runner(substeps, steps, history_size, cube, wheel_dofs, wheel_qpos)
-    key = (model_tree, len(cases), steps, history_size, substeps, precision, str(device))
+    floor = cpu_models[0].geom("floor_contact").id
+    target = cpu_models[0].geom("corner_000").id
+    runner = _runner(substeps, steps, history_size, cube, wheel_dofs, wheel_qpos, floor, target)
+    key = (model_tree, len(cases), steps, history_size, substeps, precision, str(device), floor, target)
     jax.block_until_ready(args)
     preparation_s = time.perf_counter()-preparation_started
     compile_started = time.perf_counter()
@@ -382,7 +388,10 @@ def run_batch(configs, cases, controller, require_gpu=True, duration_s=None, sel
         rows = np.asarray(all_rows[index, :int(stops[index])+1])
         if not np.isfinite(rows).all():
             raise RuntimeError(f"Non-finite rows for batch index {index}")
-        selected[str(index)] = [dict(zip(ROW_FIELDS, map(float, row))) for row in rows]
+        selected[str(index)] = [
+            {**dict(zip(ROW_FIELDS[:-1], map(float, row[:-1]))), "target_support_active": bool(row[-1])}
+            for row in rows
+        ]
     metadata.update({"backend": "mujoco-mjx/jax", "precision": precision,
                      "preparation_wall_time_s": preparation_s, "compile_wall_time_s": compile_s,
                      "execution_wall_time_s": execute_s, "compile_cache_hit": cache_hit,

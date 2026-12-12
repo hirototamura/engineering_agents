@@ -107,32 +107,40 @@ class BalancingCubeAdapter:
             raise RolloutExecutionFailed(compiled=compiled, stage=stage, cpu=cpu, total=len(trials), error=error) from error
         check_deadline("gpu_batch_completion")
         records = []
+        contract = self.snapshot["contract"]
+        event_window = "hold_window" in contract["screening"]
         for i, (trial, native) in enumerate(zip(trials, cpu)):
-            contract = self.snapshot["contract"]
-            event_window = "hold_window" in contract["screening"]
             protocol = {"disturbances": trial["case"]["disturbances"]} if event_window else {}
+            gpu_result = gpu["results"][i] if gpu["state"] == "completed" else None
+            scored_native, scored_gpu = native, gpu_result
+            hold_evidence = {}
             if requirement_mode(self.snapshot):
                 period = trial["config"]["physics"]["control_period_s"]
-                paired = (native, gpu["results"][i]) if gpu["state"] == "completed" else (native,)
-                for rollout in paired:
-                    if event_window:
-                        from onepiece.cube_scoring import cube_scoring_measurements
+                paired = (native,) if gpu_result is None else (native, gpu_result)
+                if event_window:
+                    from onepiece.cube_scoring import cube_scoring_measurements
+                    scored = []
+                    for rollout, key in zip(paired, ("hold_measurements", "gpu_hold_measurements")):
                         values = cube_scoring_measurements({**rollout, **protocol}, contract, control_period_s=period)
-                    else:
-                        from onepiece.cube_scoring import hold_measurements
-                        values = hold_measurements(rollout, duration_s=contract["screening"]["required_duration_s"],
-                                                   control_period_s=period)
-                    rollout["summary"].update(values)
+                        hold_evidence[key] = values
+                        scored.append({**rollout, "summary": {**rollout["summary"], **values}})
+                    scored_native, *other = scored
+                    scored_gpu = other[0] if other else None
+                else:
+                    from onepiece.cube_scoring import hold_measurements
+                    for rollout in paired:
+                        rollout["summary"].update(hold_measurements(
+                            rollout, duration_s=contract["screening"]["required_duration_s"], control_period_s=period))
             record = {"run_id": trial["case"]["id"], "domain_id": trial["key"][0],
                       "condition_id": trial["key"][1], "seed": trial["key"][2],
                       "summary": native["summary"], "rows": native["rows"], "frames": native["frames"],
                       "backend": native["metadata"], "evaluation_summary_source": "native_cpu_reference",
-                      "screening": screening(native["summary"], self.snapshot["contract"]),
+                      "screening": screening(scored_native["summary"], contract),
                       "physics_timestep_s": trial["config"]["physics"]["timestep_s"],
-                      "gpu_state": gpu["state"], "physical_verified": False, **protocol}
-            if gpu["state"] == "completed":
-                record["gpu_summary"] = gpu["results"][i]["summary"]
-                record["paired_metrics"] = paired_metrics(native, gpu["results"][i], self.snapshot["contract"],
+                      "gpu_state": gpu["state"], "physical_verified": False, **protocol, **hold_evidence}
+            if gpu_result is not None:
+                record["gpu_summary"] = gpu_result["summary"]
+                record["paired_metrics"] = paired_metrics(scored_native, scored_gpu, contract,
                     control_period_s=trial["config"]["physics"]["control_period_s"])
                 record["gpu_backend"] = gpu["metadata"]
             else:

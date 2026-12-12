@@ -15,9 +15,9 @@ Dry-run requires a store path but does not establish that the store or simulator
 
 To search, select `--design-mode llm` with a reachable service and explicit budgets, for example `--iterate 3 --set iteration.max_candidates=8 --set iteration.max_wall_s=900`. Use `--backend mjx_gpu` only in the prepared GPU environment. Inspect the selected candidate and [verification status](results.md); a completed CPU run can still select only a provisional design.
 
-## Preview the proposed hold and disturbance tests
+## Run the reviewed hold and disturbance tests
 
-Use the One Piece checkout and evaluator that contain the [change request and preview setup](https://github.com/hirototamura/one-piece/blob/cc8ce405ca44ec55ee7e54119871a915affb62b1/docs/en/cube_hold_disturbance_change.md). Run the frozen design command with the isolated preview store, a new run ID, and `--set ssot.snapshot_revision=hold-disturbance-draft-20261129-2`. Check the scored release and pulse cases in `validation/result.json`. Screening and validation use the same windows on the numerical corner-000 model. Both disturbance trials apply torque at 3.00 s and run to 6.00 s if they maintain support.
+Use the One Piece checkout and evaluator that contain the [change request and preview setup](https://github.com/hirototamura/wabi/blob/3c16f43f19f9799d1666e02c68b32ff1d305d9f7/docs/en/cube_hold_disturbance_change.md). Run the frozen design command with the isolated preview store, a new run ID, and `--set ssot.snapshot_revision=hold-disturbance-reviewed-20261212-1`. Check the scored release and pulse cases in `validation/result.json`. Screening and validation use the same windows on the numerical corner-000 model. Both disturbance trials apply torque at 3.00 s and run to 6.00 s if they maintain support. The result records keep the full-trial summary and the scored hold-window measurements separately.
 
 ## Prepare Isaac evidence
 
