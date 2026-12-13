@@ -16,7 +16,7 @@ The user allocated physical GPUs 0–5 to Isaac simulation on 2026-10-23.
 model; GPU 7 is available for other work. Do not restart the retired vLLM service
 without user direction. Check availability before every campaign.
 
-This workflow exports the frozen `bottom-corner-000-20261017-3` One-Piece snapshot
+This workflow exports the frozen `bottom-corner-000-20261017-3` Wabi Record snapshot
 through the existing bounded design compiler. It imports the resulting MJCF into
 USD and selects its **physx** variant. It uses CUDA PhysX through Isaac Lab 3.0,
 one process per GPU, with four rigid bodies, three reaction-wheel joints and eight
@@ -47,13 +47,13 @@ dependencies. Run these installation commands from the workspace root:
 .runtime/isaac/bin/python -m pip install --no-deps -e engineering_agents
 ```
 
-The normal environment also needs the existing MuJoCo/One-Piece extras for export
+The normal environment also needs the existing MuJoCo/Wabi Record extras for export
 and proposals, and SciPy for paired comparisons. The normal environment owns
 `ea`; conversion and simulation use the explicit Isaac interpreter:
 
 ```bash
 .venv/bin/ea isaac prepare export \
-  --store one-piece/projects/balancing-cube/store --physics-only --output .runtime/isaac-cube/new-input
+  --store wabi_record/projects/balancing-cube/store --physics-only --output .runtime/isaac-cube/new-input
 CUDA_VISIBLE_DEVICES=<allocated-GPU-UUID> OMNI_KIT_ACCEPT_EULA=YES \
   .venv/bin/ea isaac prepare convert --python .runtime/isaac/bin/python \
   .runtime/isaac-cube/new-input

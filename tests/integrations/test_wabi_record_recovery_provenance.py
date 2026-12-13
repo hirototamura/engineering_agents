@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from integrations.one_piece.client import build_provenance_records
+from integrations.wabi_record.client import build_provenance_records
 from scenario.runner import run_scenario
 
 

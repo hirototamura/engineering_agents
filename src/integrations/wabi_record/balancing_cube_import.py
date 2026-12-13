@@ -1,4 +1,4 @@
-"""Lossless, bounded migration of the completed cube campaign into One Piece.
+"""Lossless, bounded migration of the completed cube campaign into Wabi Record.
 
 No simulator is run and no source is edited. Detailed trial rows and historical
 half-timestep adjudication remain content-addressed artifacts. Canonical records
@@ -15,6 +15,8 @@ import math
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+from integrations.wabi_record._package import record_module
 
 PROJECT_ID = "balancing-cube"
 SNAPSHOT_ID = "cube.simulation.snapshot"
@@ -166,7 +168,8 @@ def _build_legacy_records(source: str | Path, *, project_id: str = PROJECT_ID) -
     # Preserve already published revisions byte-for-byte. Ownership and evidence
     # trace corrections are appended by build_records, never backdated here.
     """Build deterministic records, validating the legacy summary against raw CSV."""
-    from onepiece import make_record, ref
+    make_record = record_module().make_record
+    ref = record_module().ref
 
     source = Path(source).resolve()
     report_dir = source / "report"
@@ -445,7 +448,7 @@ def main(argv=None) -> int:
     parser.add_argument("--records", type=Path, help="optional portable canonical records JSON")
     parser.add_argument("--report", type=Path, help="optional offline HTML report")
     args = parser.parse_args(argv)
-    from onepiece import Store
+    Store = record_module().Store
     records, summary = build_records(args.source, project_id=args.project_id)
     store = Store(args.store)
     summary["import"] = store.import_records(records, artifacts_root=args.source)
@@ -457,7 +460,7 @@ def main(argv=None) -> int:
         args.records.parent.mkdir(parents=True, exist_ok=True)
         args.records.write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     if args.report:
-        from onepiece.report import report
+        report = record_module("report").report
         summary["report"] = str(report(store, args.report, project_id=args.project_id))
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

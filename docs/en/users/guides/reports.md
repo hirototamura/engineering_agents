@@ -13,7 +13,7 @@ PYTHONPATH=src python -m tools.report_library --workspace /path/to/workspace ser
 
 `build` writes `reports/index.html`, language-specific catalog pages, and `reports/catalog.json` under that workspace. `serve` rescans on refresh and opens the catalog at `http://127.0.0.1:8765/reports/index.html`. Stop the server with Ctrl-C. Source HTML reports are not edited by catalog building.
 
-`EA_REPORT_WORKSPACE` sets the workspace when `--workspace` is omitted. Otherwise the current directory is used, except that running in `engineering_agents` beside a `one-piece` directory selects their parent. An explicit workspace makes repeatable use clearer.
+`EA_REPORT_WORKSPACE` sets the workspace when `--workspace` is omitted. Pass the parent of `communication`, `engineering_agents` and `wabi_record` explicitly for repeatable runs.
 
 ## Optional translations and thumbnails
 

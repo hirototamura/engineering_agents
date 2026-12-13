@@ -1,4 +1,4 @@
-"""One Piece provenance exporter for scenario run outputs."""
+"""Wabi Record provenance exporter for scenario run outputs."""
 
 from __future__ import annotations
 

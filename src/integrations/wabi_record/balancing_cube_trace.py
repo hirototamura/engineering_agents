@@ -3,12 +3,15 @@ from __future__ import annotations
 
 import copy
 
+from integrations.wabi_record._package import record_module
+
 TRACE_REVISION = "trace-20261010-2"
 ACTIVE_SNAPSHOT_REVISION = "fixed-dt-mvp-2"
 
 
 def trace_corrections(records):
-    from onepiece import make_record, ref
+    make_record = record_module().make_record
+    ref = record_module().ref
     corrections = []
     by_id = {r["id"]: r for r in records if r["kind"] != "simulation_snapshot"}
     fixed = next((r for r in records if r["kind"] == "simulation_snapshot" and r["revision"] == "fixed-dt-mvp-1"), None)

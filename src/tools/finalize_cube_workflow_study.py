@@ -13,13 +13,15 @@ import shutil
 import tarfile
 import time
 
-from integrations.one_piece.mechanical_bridge import atomic_json
+from integrations.wabi_record._package import record_module
+from integrations.wabi_record.mechanical_bridge import atomic_json
 from scenario.balancing_cube.adapter import BalancingCubeAdapter
 from scenario.balancing_cube.design import digest
 
 
 def finalize(root, *, preflight_root=None):
-    from onepiece import Store, make_record
+    Store = record_module().Store
+    make_record = record_module().make_record
     root=Path(root).resolve()
     summary=json.loads((root/'study-results.json').read_text())
     if set(summary['arms'])!={'multi_agent','single_agent'} or any(

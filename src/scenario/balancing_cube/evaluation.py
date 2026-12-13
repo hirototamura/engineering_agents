@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import math
 
+from integrations.wabi_record._package import record_module
+
 
 def requirement_mode(snapshot):
     method = snapshot.get("plan", {}).get("objective", {}).get("method")
@@ -14,13 +16,13 @@ def requirement_mode(snapshot):
 def selection_key(result):
     if "requirement_evaluation" not in result:
         return (0, result["score"])
-    from onepiece.cube_scoring import selection_key as key
+    key = record_module("cube_scoring").selection_key
     return key(result)
 
 
 def screening(summary, contract):
     if "requirement_scoring" in contract:
-        from onepiece.scoring import evaluate_requirements
+        evaluate_requirements = record_module("scoring").evaluate_requirements
         evaluation = evaluate_requirements(contract["requirement_scoring"], summary, domain="simulation")
         return [{**r, "passed": r["status"] == "pass"} for r in evaluation["requirement_results"] if r["simulation_proxy"]]
     checks = []
@@ -116,7 +118,7 @@ def aggregate(records, snapshot, expected_keys):
         raise ValueError("Empty or nonfinite simulation evidence")
     flags = [all(c["passed"] for c in screening(r["summary"], snapshot["contract"])) for r in records]
     if requirement_mode(snapshot):
-        from onepiece.cube_scoring import evaluate_cube_records
+        evaluate_cube_records = record_module("cube_scoring").evaluate_cube_records
         evaluation = evaluate_cube_records(records, snapshot)
         return {"screening_pass_fraction": sum(c["search_status"] == "pass" for c in evaluation["cases"]) / len(records),
                 "all_screening_passed": evaluation["search_status"] == "pass", "score": evaluation["score"],

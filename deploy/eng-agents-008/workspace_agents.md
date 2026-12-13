@@ -6,7 +6,7 @@ locked source revisions, test evidence, and known limits.
 
 The workspace contains three independent repositories:
 - `engineering_agents`: design proposals, bounded experiment loops, model adapters, reports and website.
-- `one-piece`: requirements, system model, versioned evidence and human decisions.
+- `wabi_record`: requirements, system model, versioned evidence and human decisions.
 - `balancing-cube-simulation`: standalone simulator, launch tools and reference CAD source.
 
 Use GitHub branches and reviewable commits for handovers. Keep large results in
@@ -33,7 +33,7 @@ The mission is a cube that can eventually balance on any of eight corners.
 The first physical trial uses three lower-face reaction wheels. The reference
 STLs/BOM contain assumptions and unverified interfaces; numerical simulations
 are not physical acceptance. Humans set requirements and adopted baselines.
-Never edit One-Piece CORE.md without specific human approval. Deterministic
+Never edit Wabi Record CORE.md without specific human approval. Deterministic
 measurements and requirement checks decide simulation outcomes, not LLM opinions.
 
 Historical reports and experiments are preserved. New development writes new run
@@ -42,7 +42,8 @@ directories. Do not silently rewrite previous measurements, IDs, or provenance.
 ECLSS experiments live under `engineering_agents/experiments/eclss/`; cube
 experiments live under `engineering_agents/experiments/balancing_cube/`. Classify
 compatibility runs by their recorded scenario, not a folder-name guess.
-One-Piece owns the requirements explorer and the dataset retrieval catalog.
-Use `onepiece datasets list/fetch/verify` for historical validation evidence;
+Wabi Record owns the requirements explorer and the dataset retrieval catalog.
+Use `wabi_record datasets list/fetch/verify` for historical validation evidence
+(`onepiece datasets` on the locked historical checkout);
 never copy the entire `integration-validation` scratch workspace as a new source
 repository. Browser review proposals do not change canonical requirements.

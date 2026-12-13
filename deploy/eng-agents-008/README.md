@@ -21,7 +21,7 @@ which points to `150cc282dda1f4af27dc125f6e10f3172661fc8e`. For the exact
 checkout used by the GPU validation trial, use the
 `validated_engineering_agents_revision` in [the validation receipt](validation-20261022.json).
 
-[The workspace lock](workspace.lock.json) pins the One-Piece and Cube simulator
+[The workspace lock](workspace.lock.json) pins the Wabi Record and Cube simulator
 commits and the runtime versions for the selected source revision. [The evidence
 manifest](evidence-manifest.json) pins the hashes of seven archives on the
 [private handover Release](https://github.com/hirototamura/balancing-cube-simulation/releases/tag/handover-20261022).
@@ -37,18 +37,23 @@ download links continue to resolve. Mac-only absolute `file:` links in historica
 reports remain historical; use workspace-relative file paths on Linux.
 
 Credentials, local caches, virtual environments, disposable SQLite indexes and
-presentation work are excluded. One-Piece now owns the requirements explorer;
+presentation work are excluded. Wabi Record now owns the requirements explorer;
 the local `requirements-explorer-site` checkout is a preserved prototype copy.
-See `one-piece/docs/en/requirements_explorer.md` for the pinned-model builder.
+See `wabi_record/docs/en/requirements_explorer.md` for the pinned-model builder.
 Presentation work and the other local folders remain local at the user's request.
 
 Historical `integration-validation` data is indexed in
-`one-piece/datasets/integration_validation_20261024.json`. Retrieve selected runs
-and acceptance receipts with `onepiece datasets list/fetch/verify`; see
-`one-piece/docs/en/dataset_storage.md`. New archives use the private simulator
+`wabi_record/datasets/integration_validation_20261024.json`. Retrieve selected runs
+and acceptance receipts with `wabi_record datasets list/fetch/verify` on the current
+checkout, or `onepiece datasets list/fetch/verify` on the locked historical revision. See
+`wabi_record/docs/en/dataset_storage.md`. New archives use the private simulator
 Release `validation-archive-20261024`; exact existing Release assets are reused
 by SHA-256. This catalog is optional during workspace setup so a development
 checkout does not download all historical validation files.
+
+Fresh restores use the `wabi_record/` directory. The importer also reuses an
+existing `one-piece/` checkout at the locked revision and maps archived record
+objects into whichever directory the workspace uses.
 
 Experiment outputs now live under `engineering_agents/experiments/eclss/` or
 `engineering_agents/experiments/balancing_cube/`. The importer translates old
@@ -77,7 +82,7 @@ repositories. For an October 22 reproduction, clone
 `--branch eng-agents-008-handover-20261022` into a separate workspace and use
 the lock and importer from that checkout. For a new Cube scoring run, see the
 [current scenario configuration](../../docs/en/users/scenarios/balancing_cube/configuration.md)
-for the required One-Piece evaluator and snapshot.
+for the required Wabi Record evaluator and snapshot.
 
 The importer verifies SHA-256, rejects archive traversal/symlinks, preserves
 existing changed files, and refuses to reset a different companion checkout.
@@ -176,13 +181,13 @@ steps a small falling-body model, transfers its resulting state for EGL renderin
 and records vendor/renderer strings. The OptiX probe renders a small scene and
 records its selected device. Neither is a physical cube acceptance test.
 
-Local handover checks: Engineering Agents 1,180 passed / 5 skipped; One-Piece
+Local handover checks: Engineering Agents 1,180 passed / 5 skipped; Wabi Record
 97 passed; standalone simulator 116 passed / 8 skipped plus 97 subtests;
 website build and four tests passed. Six additional archive-import tests check
 idempotency, changed-file preservation, traversal and symlink rejection.
 
 Remote Linux validation also passed: Engineering Agents 1,187 passed / 4 skipped,
-One-Piece 97 passed, and the restored website built with four passing tests using
+Wabi Record 97 passed, and the restored website built with four passing tests using
 Node.js 22.23.2. GPU probes recorded NVIDIA RTX A5000 for both EGL/OpenGL and
 OptiX and `cuda:0` for MJX under the reserved GPU UUID. Local CUDA device 0 here
 means the sole visible card, physical GPU 6.

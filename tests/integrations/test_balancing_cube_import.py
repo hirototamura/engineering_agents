@@ -8,7 +8,7 @@ import pytest
 
 pytest.importorskip("onepiece")
 
-from integrations.one_piece.balancing_cube_import import (
+from integrations.wabi_record.balancing_cube_import import (
     ImportValidationError, _legacy_digest, build_records,
 )
 

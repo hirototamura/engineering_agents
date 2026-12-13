@@ -8,7 +8,7 @@ from pathlib import Path
 import platform
 import sys
 
-from integrations.one_piece.mechanical_bridge import atomic_json
+from integrations.wabi_record.mechanical_bridge import atomic_json
 from scenario.balancing_cube.adapter import BalancingCubeAdapter
 from scenario.balancing_cube.design import digest, trial_matrix
 from scenario.balancing_cube.evaluation import paired_metrics, screening

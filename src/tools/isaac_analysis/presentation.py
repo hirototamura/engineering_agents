@@ -152,7 +152,7 @@ def render_report(markdown, output, summary, paired, groups):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eight corners, two designs — Isaac cube technical report</title><style>{css}</style></head><body>
 <a class="skip" href="#article">Skip to full report</a>
-<header class="top"><a href="#">One-Piece / Engineering Agents</a><span>Isaac Sim · Monte Carlo evidence · 24 October 2026</span></header>
+<header class="top"><a href="#">Wabi Record / Engineering Agents</a><span>Isaac Sim · Monte Carlo evidence · 24 October 2026</span></header>
 <div class="hero"><div class="eyebrow">Technical report / Existing campaign analysis</div>
 <h1>Eight corners.<br>Two designs. One frozen controller.</h1>
 <p class="subtitle">What 49,152 recorded cube trials tell us about balance, failure and the next engineering experiment.</p>

@@ -1,8 +1,8 @@
 """Catalogue Cube configurations and run a fixed BOM-reference assessment.
 
-Example (from engineering_agents, with the current One-Piece package on PYTHONPATH):
-  python -m tools.run_cube_bom_reference --store ../one-piece/projects/balancing-cube/store \
-    --bom ../one-piece/projects/balancing-cube/references/remrc_bom_20261021.json \
+Example (from engineering_agents, with the current Wabi Record package on PYTHONPATH):
+  python -m tools.run_cube_bom_reference --store ../wabi_record/projects/balancing-cube/store \
+    --bom ../wabi_record/projects/balancing-cube/references/remrc_bom_20261021.json \
     --output experiments/balancing_cube/results/remrc-bom-reference-20261021
 """
 from __future__ import annotations
@@ -17,7 +17,8 @@ import platform
 import sys
 import zipfile
 
-from integrations.one_piece.mechanical_bridge import MechanicalBridge, atomic_json
+from integrations.wabi_record._package import record_module
+from integrations.wabi_record.mechanical_bridge import MechanicalBridge, atomic_json
 from scenario.balancing_cube.adapter import BalancingCubeAdapter
 from scenario.balancing_cube.bom_reference import (
     REVISION, REVIEWED, LOWER, PART_NAMES, build_reference, compare_requirements, component_for, hold_diagnostic,
@@ -34,7 +35,9 @@ def sha(path):
 
 
 def prepare(store, bom):
-    from onepiece.model import make_record, ref, digest as record_digest
+    make_record = record_module("model").make_record
+    ref = record_module("model").ref
+    record_digest = record_module("model").digest
     history = store.records(PROJECT)
     by_ref = {(r["id"], r["revision"]): r for r in history}
     reviewed = by_ref[("cube.simulation.snapshot", REVIEWED)]
@@ -125,8 +128,9 @@ def prepare(store, bom):
 
 
 def execute(store_path, bom_path, output, *, resume=False):
-    from onepiece import Store
-    from onepiece.model import make_record, ref
+    Store = record_module().Store
+    make_record = record_module("model").make_record
+    ref = record_module("model").ref
     from environment.mujoco.backend import native_rollout
     from environment.mujoco.contact import build_contact_xml
     from datetime import datetime, timezone

@@ -35,7 +35,7 @@ flowchart LR
 
 - [scrubber_degradation](users/scenarios/scrubber_degradation/index.md)：スクラバーの劣化、電力支援、一時的な回復と設計提案。
 - [ssos_eclss_loop](users/scenarios/ssos_eclss_loop/index.md)：生命維持系の運用と処理能力の設計反復。
-- [balancing_cube](users/scenarios/balancing_cube/index.md)：One-Piece の要求に基づくキューブの機械・制御設計。
+- [balancing_cube](users/scenarios/balancing_cube/index.md)：Wabi Record の要求に基づくキューブの機械・制御設計。
 
 これらは同格の組込みインスタンスです。現在の実装はリポジトリ内のシナリオを登録して実行します。外部シナリオとの接続は[次の開発課題](developers/development/external-scenarios.md)です。
 

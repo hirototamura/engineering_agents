@@ -11,6 +11,8 @@ import subprocess
 import zipfile
 
 HERE = Path(__file__).resolve().parent
+RECORD_DIRECTORY = "wabi_record"
+LEGACY_RECORD_DIRECTORY = "one-piece"
 
 
 def run(*args):
@@ -41,8 +43,16 @@ def _legacy_tracks(archive):
     return tracks
 
 
-def _current_path(rel, tracks):
+def _record_directory(workspace):
+    if not (workspace / RECORD_DIRECTORY).exists() and (workspace / LEGACY_RECORD_DIRECTORY).exists():
+        return LEGACY_RECORD_DIRECTORY
+    return RECORD_DIRECTORY
+
+
+def _current_path(rel, tracks, record_directory):
     parts = rel.parts
+    if parts and parts[0] in {RECORD_DIRECTORY, LEGACY_RECORD_DIRECTORY}:
+        return PurePosixPath(record_directory, *parts[1:])
     base = ("engineering_agents", "experiments")
     if parts[:4] == ("engineering_agents", "src", "experiments", "results"):
         if len(parts) == 4:
@@ -65,6 +75,7 @@ def _current_path(rel, tracks):
 
 
 def restore_archive(archive_path, workspace):
+    record_directory = _record_directory(workspace)
     with zipfile.ZipFile(archive_path) as archive:
         tracks = _legacy_tracks(archive)
         resolved, targets = [], set()
@@ -75,9 +86,9 @@ def restore_archive(archive_path, workspace):
                 raise ValueError(f"Unsafe archive path: {item.filename}")
             if stat.S_ISLNK(item.external_attr >> 16):
                 raise ValueError(f"Archive symlink: {item.filename}")
-            rel = _current_path(rel, tracks)
+            rel = _current_path(rel, tracks, record_directory)
             if rel in targets:
-                raise ValueError(f"Duplicate destination after experiment migration: {rel}")
+                raise ValueError(f"Duplicate destination after path migration: {rel}")
             targets.add(rel)
             resolved.append((item, rel))
             target = workspace.joinpath(*rel.parts)
@@ -110,7 +121,8 @@ def main():
     workspace.mkdir(parents=True, exist_ok=True)
     lock = json.loads((HERE / "workspace.lock.json").read_text())
     for repo in lock["repositories"]:
-        target = workspace / repo["directory"]
+        directory = repo["directory"]
+        target = workspace / (_record_directory(workspace) if directory == RECORD_DIRECTORY else directory)
         if target.exists():
             if run("git", "-C", str(target), "rev-parse", "HEAD") != repo["revision"]:
                 raise RuntimeError(f"Existing checkout is at another revision: {target}")
@@ -132,7 +144,7 @@ def main():
         if sha(path) != asset["sha256"]:
             raise ValueError(f"Checksum mismatch: {path}")
         receipt = restore_archive(path, workspace)
-        print(f"Verified and restored {asset['name']} ({receipt['migrated_paths']} migrated experiment paths)", flush=True)
+        print(f"Verified and restored {asset['name']} ({receipt['migrated_paths']} migrated paths)", flush=True)
 
 
 if __name__ == "__main__":

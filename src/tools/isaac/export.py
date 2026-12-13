@@ -1,4 +1,4 @@
-"""Export the frozen One-Piece reference for Isaac import; no canonical writes."""
+"""Export the frozen Wabi Record reference for Isaac import; no canonical writes."""
 import argparse
 import hashlib
 import json
@@ -15,7 +15,7 @@ def main(argv=None):
     parser.add_argument('--physics-only', action='store_true', help='Remove noncolliding decorative meshes for large batches')
     parser.add_argument('--proposal', type=Path)
     args = parser.parse_args(argv)
-    from integrations.one_piece.mechanical_bridge import MechanicalBridge
+    from integrations.wabi_record.mechanical_bridge import MechanicalBridge
     from scenario.balancing_cube.adapter import BalancingCubeAdapter
     from environment.mujoco.contact import build_contact_xml
 

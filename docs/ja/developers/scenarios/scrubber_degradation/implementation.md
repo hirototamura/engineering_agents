@@ -119,7 +119,7 @@ sequenceDiagram
 
 内部のモデル進行は支援消費と放電の進行の間です。上の EPS の 1 行は 3 呼び出しの要約で、追加の物理時間進行ではありません。
 
-`integrations/one_piece/client.py` は EPS ブーストの復旧イベントを、発行者とステップが一致する `recovery_command` メッセージと結合して出力します。他の全復旧コマンドを EPS レコードにするわけではありません。
+`integrations/wabi_record/client.py` は EPS ブーストの復旧イベントを、発行者とステップが一致する `recovery_command` メッセージと結合して出力します。他の全復旧コマンドを EPS レコードにするわけではありません。
 
 | 出力項目 | 記録済みの入力 |
 | --- | --- |

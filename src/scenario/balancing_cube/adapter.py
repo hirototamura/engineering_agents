@@ -7,6 +7,7 @@ from pathlib import Path
 import time
 from typing import Protocol
 
+from integrations.wabi_record._package import record_module
 from .design import compile_controller, compile_mechanical, digest, trial_matrix
 from .evaluation import aggregate, paired_metrics, screening, requirement_mode
 
@@ -48,7 +49,8 @@ class BalancingCubeAdapter:
         self.frozen_digest = digest(self.snapshot)
         self.code_digests = self._code_digests()
         if requirement_mode(self.snapshot):
-            from onepiece import scoring, cube_scoring
+            scoring = record_module("scoring")
+            cube_scoring = record_module("cube_scoring")
             self.scoring_files = [Path(module.__file__) for module in (scoring, cube_scoring)]
             self.scoring_digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in self.scoring_files}
 
@@ -118,7 +120,7 @@ class BalancingCubeAdapter:
                 period = trial["config"]["physics"]["control_period_s"]
                 paired = (native,) if gpu_result is None else (native, gpu_result)
                 if event_window:
-                    from onepiece.cube_scoring import cube_scoring_measurements
+                    cube_scoring_measurements = record_module("cube_scoring").cube_scoring_measurements
                     scored = []
                     for rollout, key in zip(paired, ("hold_measurements", "gpu_hold_measurements")):
                         values = cube_scoring_measurements({**rollout, **protocol}, contract, control_period_s=period)
@@ -127,7 +129,7 @@ class BalancingCubeAdapter:
                     scored_native, *other = scored
                     scored_gpu = other[0] if other else None
                 else:
-                    from onepiece.cube_scoring import hold_measurements
+                    hold_measurements = record_module("cube_scoring").hold_measurements
                     for rollout in paired:
                         rollout["summary"].update(hold_measurements(
                             rollout, duration_s=contract["screening"]["required_duration_s"], control_period_s=period))

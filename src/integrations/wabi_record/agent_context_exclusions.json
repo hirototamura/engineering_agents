@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project_id": "balancing-cube",
-  "source": "balancing-cube offline acceptance runs retained in One-Piece release validation history",
+  "source": "balancing-cube offline acceptance runs retained in Wabi Record release validation history",
   "policy": "Keep canonical records immutable; exclude these acceptance-only run families from Engineering Agents PI context before recency limits are applied.",
   "excluded_run_ids": [
     "cube-0e30c843e39f4f0bb458",

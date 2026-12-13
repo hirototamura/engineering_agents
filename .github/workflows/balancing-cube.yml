@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install native physics and the hash-pinned One-Piece Release wheel
+      - name: Install native physics and the hash-pinned legacy record wheel
         run: python -m pip install -e '.[dev,mujoco,onepiece]'
       - name: Required CPU physics, SSOT and failure-path checks
         run: |
@@ -60,3 +60,40 @@ jobs:
         with:
           name: cube-cpu-tests-${{ matrix.python-version }}
           path: cube-tests.xml
+
+  current-record-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hirototamura/wabi_record
+          # Pin the record-core revision used by the integration tests.
+          ref: 6152321fefcc097035877a03d3647471dd20361b
+          path: wabi_record
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test with the current record package and store
+        env:
+          EA_WABI_RECORD_STORE: wabi_record/projects/balancing-cube/store
+        run: |
+          python -m pip install -e '.[dev,mujoco]' ./wabi_record
+          python - <<'PY'
+          from integrations.wabi_record._package import record_module
+          from integrations.wabi_record.mechanical_bridge import MechanicalBridge
+          assert record_module().__name__ == "wabi_record"
+          bridge = MechanicalBridge(
+              "wabi_record/projects/balancing-cube/store",
+              snapshot_revision="requirement-scoring-20261115-2",
+          )
+          snapshot = next(
+              record for record in bridge.store.records(bridge.project_id)
+              if (record["id"], record["revision"]) == (bridge.snapshot_id, bridge.snapshot_revision)
+          )
+          assert snapshot["data"]["plan"]["objective"]["method"] == "requirement_max_deficit_v1"
+          PY
+          python -m pytest -q \
+            tests/integrations \
+            tests/scenario/test_cube_requirement_scoring.py \
+            tests/tools/test_remote_handover.py

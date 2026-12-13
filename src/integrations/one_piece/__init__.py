@@ -1,5 +1,11 @@
-"""One Piece integration helpers."""
+"""Compatibility imports for the former Wabi Record integration path."""
 
-from integrations.one_piece.client import build_provenance_records, export_run_provenance
+import importlib
+import sys
 
-__all__ = ["build_provenance_records", "export_run_provenance"]
+from integrations import wabi_record
+
+for module in ("balancing_cube_import", "balancing_cube_trace", "client", "mechanical_bridge"):
+    sys.modules[f"{__name__}.{module}"] = importlib.import_module(f"integrations.wabi_record.{module}")
+
+sys.modules[__name__] = wabi_record

@@ -61,7 +61,7 @@ def run_mechanical(*, iterate=None, backend=None, output_dir=None, run_id=None,
                 and 0 < budget["max_wall_s"] <= 7200 and 1 <= budget["stagnation_rounds"] <= 20):
             raise ValueError("Mechanical budget limits: 20 rounds, 80 candidates, 7200 seconds, 20 stagnant rounds")
         if not resolved["ssot"].get("path"):
-            raise ValueError("Set --set ssot.path=/path/to/onepiece-store")
+            raise ValueError("Set --set ssot.path=/path/to/wabi-record-store")
         spec = RunSpec(scenario="balancing_cube", overrides=overrides, output_dir=output_dir,
                        run_id=run_id, results_root=results_root, recreate_output=False,
                        seed=seed, apply_proposals_path=apply_proposals)

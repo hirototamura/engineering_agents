@@ -13,7 +13,7 @@ PYTHONPATH=src python -m tools.report_library --workspace /path/to/workspace ser
 
 `build` はワークスペース内に `reports/index.html`、言語別ページ、`reports/catalog.json` を生成します。`serve` は再読み込み時に再走査し、`http://127.0.0.1:8765/reports/index.html` で開きます。Ctrl-C で終了します。カタログ生成は元の HTML レポートを編集しません。
 
-`--workspace` を省略した場合は `EA_REPORT_WORKSPACE` を使います。それもなければ現在のディレクトリを使います。ただし `engineering_agents` と同じ親に `one-piece` がある場合は親を選びます。再現可能な利用には明示指定が分かりやすくなります。
+`--workspace` を省略した場合は `EA_REPORT_WORKSPACE` を使います。再現可能にするには、`communication`、`engineering_agents`、`wabi_record` の共通の親ディレクトリを明示します。
 
 ## 任意の翻訳とサムネイル
 

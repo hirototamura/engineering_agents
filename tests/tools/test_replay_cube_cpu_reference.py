@@ -5,7 +5,7 @@ import pytest
 
 pytest.importorskip('mujoco')
 
-from integrations.one_piece.mechanical_bridge import atomic_json
+from integrations.wabi_record.mechanical_bridge import atomic_json
 from scenario.balancing_cube.adapter import BalancingCubeAdapter
 from scenario.balancing_cube.design import digest
 from tools.replay_cube_cpu_reference import replay

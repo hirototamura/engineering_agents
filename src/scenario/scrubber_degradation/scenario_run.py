@@ -17,7 +17,7 @@ from environment.scrubber.eclss_ops.telemetry import CO2_RECOVERY_PPM, compute_h
 from environment.protocol import HealthStatus, SimulatorProtocol
 from environment.scrubber.station_simulator import StationSimulator
 from environment.scrubber.topics import EVENT_RECOVERY
-from integrations.one_piece import export_run_provenance
+from integrations.wabi_record import export_run_provenance
 from scenario.agents.scrubber_degradation_team import ScrubberDegradationTeam
 from scenario.jobs.resolve import resolve_run_directory
 from scenario.runner import (
@@ -243,7 +243,7 @@ class ScrubberDegradationScenario(Scenario):
             with provenance_path.open(encoding="utf-8") as f:
                 provenance_count = sum(1 for line in f if line.strip())
         except Exception as exc:
-            logger.warning("One Piece provenance export failed: %s", exc)
+            logger.warning("Wabi Record provenance export failed: %s", exc)
         summary["provenance_path"] = str(provenance_path)
         summary["provenance_record_count"] = provenance_count
         log.write_summary(summary)
