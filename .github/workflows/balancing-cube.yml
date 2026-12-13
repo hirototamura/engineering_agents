@@ -29,6 +29,7 @@ jobs:
           assert mujoco.__version__ == '3.3.7'
           assert onepiece.__version__ == '0.1.1'
           PY
+          python -m integrations.one_piece.balancing_cube_import --help
           python -m pytest -q \
             tests/scenario/test_balancing_cube.py \
             tests/integrations/test_balancing_cube_import.py \
@@ -69,7 +70,7 @@ jobs:
         with:
           repository: hirototamura/wabi_record
           # Pin the record-core revision used by the integration tests.
-          ref: 6152321fefcc097035877a03d3647471dd20361b
+          ref: 28acffb7ab0983a1dc9bf0db534e26e33b3bb037
           path: wabi_record
       - uses: actions/setup-python@v5
         with:

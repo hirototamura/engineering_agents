@@ -3,9 +3,11 @@
 import importlib
 import sys
 
-from integrations import wabi_record
+from integrations.wabi_record import build_provenance_records, export_run_provenance
 
-for module in ("balancing_cube_import", "balancing_cube_trace", "client", "mechanical_bridge"):
-    sys.modules[f"{__name__}.{module}"] = importlib.import_module(f"integrations.wabi_record.{module}")
+__all__ = ["build_provenance_records", "export_run_provenance"]
 
-sys.modules[__name__] = wabi_record
+for module in ("balancing_cube_trace", "client", "mechanical_bridge"):
+    target = importlib.import_module(f"integrations.wabi_record.{module}")
+    sys.modules[f"{__name__}.{module}"] = target
+    globals()[module] = target
