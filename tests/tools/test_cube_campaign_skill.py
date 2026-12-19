@@ -196,6 +196,8 @@ def test_run_executes_segments_in_order_and_resumes(tmp_path, monkeypatch):
         return subprocess.CompletedProcess(command, 0)
 
     monkeypatch.setattr(campaign.subprocess, "run", fake_run)
+    monkeypatch.setattr(campaign, "current_record_packages", lambda *args: {
+        "wabi_ledger": str(ledger / "src/wabi_ledger/__init__.py")})
     result = campaign.run(campaign.parser().parse_args(["run", str(root)]))
     assert launched == ["s01", "s02"]
     assert result["state"] == "halted" and "s02 is inconclusive" in result["halt_reason"]
@@ -207,3 +209,45 @@ def test_run_executes_segments_in_order_and_resumes(tmp_path, monkeypatch):
     assert launched == ["s01", "s02"]
     assert result["state"] == "halted"
     assert result["iterations_completed"] == 25
+
+
+def prepared_campaign(tmp_path, monkeypatch, **changes):
+    pytest.importorskip("typer")
+    ledger = make_ledger(tmp_path)
+    stub_preflight(monkeypatch, ledger)
+    args = prepare_args(tmp_path, ledger)
+    for key, value in changes.items():
+        setattr(args, key, value)
+    return ledger, Path(campaign.prepare(args)["campaign_dir"])
+
+
+def test_run_stops_when_the_record_package_moves(tmp_path, monkeypatch):
+    _ledger, root = prepared_campaign(tmp_path, monkeypatch)
+    monkeypatch.setattr(campaign, "current_record_packages", lambda *args: {
+        "wabi_ledger": "/elsewhere/wabi_ledger/__init__.py"})
+    with pytest.raises(campaign.CampaignError, match="Record package changed"):
+        campaign.run(campaign.parser().parse_args(["run", str(root)]))
+    assert not (root / "runs").exists()
+
+
+def test_run_continues_past_an_inconclusive_exit_when_allowed(tmp_path, monkeypatch):
+    ledger, root = prepared_campaign(tmp_path, monkeypatch, continue_on_inconclusive=True)
+    real_run = subprocess.run
+    launched = []
+
+    def fake_run(command, *args, **kwargs):
+        if command[0] == "git":
+            return real_run(command, *args, **kwargs)
+        run_dir = Path(command[command.index("--output-dir") + 1])
+        launched.append(run_dir.name)
+        run_dir.mkdir(parents=True)
+        (run_dir / "summary.json").write_text(json.dumps({
+            "run_id": run_dir.name, "status": "inconclusive", "iterations_completed": 1}))
+        return subprocess.CompletedProcess(command, 2)
+
+    monkeypatch.setattr(campaign.subprocess, "run", fake_run)
+    monkeypatch.setattr(campaign, "current_record_packages", lambda *args: {
+        "wabi_ledger": str(ledger / "src/wabi_ledger/__init__.py")})
+    result = campaign.run(campaign.parser().parse_args(["run", str(root)]))
+    assert launched == ["s01", "s02"]
+    assert result["state"] == "finished"

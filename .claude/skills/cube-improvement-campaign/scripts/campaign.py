@@ -549,6 +549,34 @@ def verify_spec(campaign: Path) -> dict:
     return spec
 
 
+PACKAGE_PATHS = r"""
+import importlib, json
+out = {}
+for package in PACKAGES:
+    try:
+        out[package] = importlib.import_module(package).__file__
+    except ModuleNotFoundError:
+        pass
+print(json.dumps(out))
+""".replace("PACKAGES", repr(RECORD_PACKAGES))
+
+
+def current_record_packages(python: str, ea_root: Path) -> dict:
+    result = subprocess.run([python, "-c", PACKAGE_PATHS], cwd=ea_root, env=ea_env(ea_root),
+                            capture_output=True, text=True)
+    if result.returncode:
+        raise CampaignError("Cannot import the record package: " + (result.stderr or result.stdout)[-2000:])
+    return json.loads(result.stdout.strip().splitlines()[-1])
+
+
+def verify_record_package(spec: dict, segment: dict) -> None:
+    """Stop when the selected interpreter no longer imports the prepared record checkout."""
+    expected = spec["preflight"].get("record_packages", {})
+    current = current_record_packages(segment["command"][0], Path(segment["cwd"]))
+    if current != expected:
+        raise CampaignError(f"Record package changed after preparation: prepared {expected}, now {current}")
+
+
 def summarize_run(run_dir: Path) -> dict:
     summary = read_json(run_dir / "summary.json")
     best = summary.get("best") or {}
@@ -580,6 +608,7 @@ def run(args) -> dict:
             halted = f"{segment['name']} has a partial run folder without summary.json; runs are immutable"
             break
         verify_spec(campaign)
+        verify_record_package(spec, segment)
         started = now()
         with (logs / f"{segment['name']}.log").open("w", encoding="utf-8") as handle:
             process = subprocess.run(segment["command"], cwd=segment["cwd"],
@@ -592,10 +621,12 @@ def run(args) -> dict:
         with log_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry, sort_keys=True) + "\n")
         results.append(entry)
-        if process.returncode or entry.get("status") is None:
+        status = entry.get("status")
+        # The executor exits nonzero for an inconclusive summary; only that case may continue.
+        if status is None or (process.returncode and status != "inconclusive"):
             halted = f"{segment['name']} exited with {process.returncode}; see logs/{segment['name']}.log"
             break
-        if entry["status"] != "completed" and not continue_inconclusive:
+        if status != "completed" and not continue_inconclusive:
             halted = f"{segment['name']} is {entry['status']} ({entry.get('stopped_reason')})"
             break
     result = build_result(spec, results, halted)
