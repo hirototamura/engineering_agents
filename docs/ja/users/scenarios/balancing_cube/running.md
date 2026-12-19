@@ -19,6 +19,10 @@ dry-run にもストアパスは必要ですが、ストアやシミュレータ
 
 [改定要求と試験用ストアの準備手順](https://github.com/hirototamura/wabi/blob/3c16f43f19f9799d1666e02c68b32ff1d305d9f7/docs/ja/cube_hold_disturbance_change.md)を含む One Piece のチェックアウトと評価器を使います。凍結設計のコマンドに、別途準備した試験用ストア、新しい実行 ID、`--set ssot.snapshot_revision=hold-disturbance-reviewed-20261212-1` を指定します。`validation/result.json` で解放・外乱試験の判定を確認します。数値モデルの頂点000に対するスクリーニングと検証には同じ評価区間を使います。外乱ありの両条件では3.00 sにトルクを加え、支持を維持できた場合は6.00 sまで実行します。結果には全試行区間の要約と保持区間の判定値をそれぞれ記録します。
 
+## 複数ラウンドの改善キャンペーンを実行する
+
+エージェントスキル `cube-improvement-campaign`（`.claude/skills/`、`.agents/skills/` からもリンク）は、指定した版の Wabi Ledger に対して、指定回数の LLM 設計ラウンドを実行します。エージェントはワークスペースで Wabi Ledger のチェックアウトを探し、版、スナップショット改訂、反復回数の確認を求めます。その後、その版を別の worktree に取り込み、最初のシミュレーションの前にキャンペーン仕様全体を書き出します。補助スクリプト `scripts/campaign.py` はストアをキャンペーンフォルダへ複製するため、実行によって元のチェックアウトは変更されません。20 ラウンドを超えるキャンペーンはセグメントに分割し、後のセグメントでは先行実行をエージェントメモリの初期データにします。仕様または固定したソースが変わると補助スクリプトは停止します。結果ファイルはセグメントごとの数値的証拠を報告し、ベースラインを採用しません。
+
 ## Isaac の証拠を準備する
 
 Isaac は別の測定キャンペーンです。export は Engineering Agents 環境で、convert と audit は明示した Isaac Python で動きます。下の `GPU-REPLACE_WITH_ALLOCATED_UUID` は今回に割り当てられた GPU 1 台の UUID に置き換えます。convert には UUID 指定、pilot と batch には見える CUDA GPU がちょうど 1 台であることも必要です。batch は GPU の同一性も確認します。

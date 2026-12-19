@@ -19,6 +19,10 @@ To search, select `--design-mode llm` with a reachable service and explicit budg
 
 Use the One Piece checkout and evaluator that contain the [change request and preview setup](https://github.com/hirototamura/wabi/blob/3c16f43f19f9799d1666e02c68b32ff1d305d9f7/docs/en/cube_hold_disturbance_change.md). Run the frozen design command with the isolated preview store, a new run ID, and `--set ssot.snapshot_revision=hold-disturbance-reviewed-20261212-1`. Check the scored release and pulse cases in `validation/result.json`. Screening and validation use the same windows on the numerical corner-000 model. Both disturbance trials apply torque at 3.00 s and run to 6.00 s if they maintain support. The result records keep the full-trial summary and the scored hold-window measurements separately.
 
+## Run a multi-round improvement campaign
+
+The agent skill `cube-improvement-campaign` (`.claude/skills/`, also linked from `.agents/skills/`) runs a requested number of LLM design rounds against an exact Wabi Ledger version. The agent finds the Wabi Ledger checkout in the workspace and asks you to confirm the version, snapshot revision, and iteration count. It then pulls that version into a separate worktree and writes the complete campaign specification before the first simulation. Its helper, `scripts/campaign.py`, copies the store into the campaign folder, so the runs do not change your checkout. It splits campaigns of more than 20 rounds into segments; each later segment seeds agent memory with the earlier runs. The helper stops if the specification or a pinned source changes. The result file reports numerical evidence per segment; it does not adopt a baseline.
+
 ## Prepare Isaac evidence
 
 Isaac is a separate measured campaign path. Export uses the Engineering Agents environment; convert and audit use the explicitly selected Isaac Python. Replace `GPU-REPLACE_WITH_ALLOCATED_UUID` below with the UUID of one GPU allocated to your run. Conversion requires this UUID selection; pilot and batch also require exactly one visible CUDA GPU (batch checks its identity).
