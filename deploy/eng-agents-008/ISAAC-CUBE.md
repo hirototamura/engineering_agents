@@ -53,7 +53,7 @@ and proposals, and SciPy for paired comparisons. The normal environment owns
 
 ```bash
 .venv/bin/ea isaac prepare export \
-  --store wabi_record/projects/balancing-cube/store --physics-only --output .runtime/isaac-cube/new-input
+  --store wabi_ledger/projects/balancing-cube/store --physics-only --output .runtime/isaac-cube/new-input
 CUDA_VISIBLE_DEVICES=<allocated-GPU-UUID> OMNI_KIT_ACCEPT_EULA=YES \
   .venv/bin/ea isaac prepare convert --python .runtime/isaac/bin/python \
   .runtime/isaac-cube/new-input

@@ -12,7 +12,7 @@ from scenario.balancing_cube.evaluation import aggregate, selection_key
 from scenario.balancing_cube.memory import EngineeringMemory
 
 WORKSPACE = Path(__file__).resolve().parents[3]
-STORE = Path(os.environ.get("EA_WABI_LEDGER_STORE", WORKSPACE / "wabi_record/projects/balancing-cube/store"))
+STORE = Path(os.environ.get("EA_WABI_LEDGER_STORE", WORKSPACE / "wabi_ledger/projects/balancing-cube/store"))
 
 
 @pytest.fixture(scope="module")

@@ -57,14 +57,14 @@ def test_restore_rejects_archive_and_existing_symlinks(tmp_path):
         restore.restore_archive(archive, root)
 
 
-@pytest.mark.parametrize("checkout", ["wabi_ledger", "one-piece"])
+@pytest.mark.parametrize("checkout", ["wabi_ledger", "wabi_record", "one-piece"])
 def test_historical_record_objects_restore_into_the_selected_checkout(tmp_path, checkout):
     archive = tmp_path / "record-evidence.zip"
     path = "projects/cube/store/commits/hash/objects/evidence.json"
     with zipfile.ZipFile(archive, "w") as z:
         z.writestr(f"one-piece/{path}", "{}")
     workspace = tmp_path / "workspace"
-    if checkout == "one-piece":
+    if checkout != "wabi_ledger":
         (workspace / checkout).mkdir(parents=True)
     restore.restore_archive(archive, workspace)
     restore.restore_archive(archive, workspace)

@@ -39,20 +39,20 @@ reports remain historical; use workspace-relative file paths on Linux.
 Credentials, local caches, virtual environments, disposable SQLite indexes and
 presentation work are excluded. Wabi Ledger now owns the requirements explorer;
 the local `requirements-explorer-site` checkout is a preserved prototype copy.
-See `wabi_record/docs/en/requirements_explorer.md` for the pinned-model builder.
+See `wabi_ledger/docs/en/requirements_explorer.md` for the pinned-model builder.
 Presentation work and the other local folders remain local at the user's request.
 
 Historical `integration-validation` data is indexed in
-`wabi_record/datasets/integration_validation_20261024.json`. Retrieve selected runs
+`wabi_ledger/datasets/integration_validation_20261024.json`. Retrieve selected runs
 and acceptance receipts with `wabi_ledger datasets list/fetch/verify` on the current
 checkout, or `onepiece datasets list/fetch/verify` on the locked historical revision. See
-`wabi_record/docs/en/dataset_storage.md`. New archives use the private simulator
+`wabi_ledger/docs/en/dataset_storage.md`. New archives use the private simulator
 Release `validation-archive-20261024`; exact existing Release assets are reused
 by SHA-256. This catalog is optional during workspace setup so a development
 checkout does not download all historical validation files.
 
 Fresh restores use the `wabi_ledger/` directory. The importer also reuses an
-existing `one-piece/` checkout at the locked revision and maps archived record
+existing `wabi_record/` or `one-piece/` checkout at the locked revision and maps archived record
 objects into whichever directory the workspace uses.
 
 Experiment outputs now live under `engineering_agents/experiments/eclss/` or

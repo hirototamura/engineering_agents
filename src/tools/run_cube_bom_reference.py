@@ -1,8 +1,8 @@
 """Catalogue Cube configurations and run a fixed BOM-reference assessment.
 
 Example (from engineering_agents, with the current Wabi Ledger package on PYTHONPATH):
-  python -m tools.run_cube_bom_reference --store ../wabi_record/projects/balancing-cube/store \
-    --bom ../wabi_record/projects/balancing-cube/references/remrc_bom_20261021.json \
+  python -m tools.run_cube_bom_reference --store ../wabi_ledger/projects/balancing-cube/store \
+    --bom ../wabi_ledger/projects/balancing-cube/references/remrc_bom_20261021.json \
     --output experiments/balancing_cube/results/remrc-bom-reference-20261021
 """
 from __future__ import annotations

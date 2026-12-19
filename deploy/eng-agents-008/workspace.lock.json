@@ -5,7 +5,7 @@
   "repositories": [
     {
       "directory": "wabi_ledger",
-      "github": "hirototamura/wabi_record",
+      "github": "hirototamura/wabi_ledger",
       "revision": "2b90b32211713b906446b57d270d01ae364158db"
     },
     {
@@ -38,7 +38,7 @@
     "openshell": "disabled_by_user: no kernel upgrade or reboot"
   },
   "validation_datasets": {
-    "catalog": "wabi_record/datasets/integration_validation_20261024.json",
+    "catalog": "wabi_ledger/datasets/integration_validation_20261024.json",
     "catalog_sha256": "e29ad9e3dcd8127a4d59afb20f87a5bff3c85499f8a83894f9ec6947ddfe2a25",
     "retrieval": "optional: use wabi_ledger datasets on the current checkout or onepiece datasets on the locked revision; restore selected datasets only"
   }

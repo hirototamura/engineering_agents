@@ -4,13 +4,13 @@ The bundled input is `src/scenario/balancing_cube/scenario.yaml`. It selects pro
 
 ## Install the required capabilities
 
-Clone [Wabi Ledger](https://github.com/hirototamura/wabi_record) alongside Engineering Agents and install both in the same Python environment:
+Clone [Wabi Ledger](https://github.com/hirototamura/wabi_ledger) alongside Engineering Agents and install both in the same Python environment:
 
 ```bash
-python -m pip install -e '.[mujoco]' -e ../wabi_record
+python -m pip install -e '.[mujoco]' -e ../wabi_ledger
 ```
 
-Point `ssot.path` at `../wabi_record/projects/balancing-cube/store` or another store containing the selected snapshot. The current checkout provides the adopted scoring records and `wabi_ledger.cube_scoring`. See the [evaluation contract](../../../developers/scenarios/balancing_cube/evaluation.md).
+Point `ssot.path` at `../wabi_ledger/projects/balancing-cube/store` or another store containing the selected snapshot. The current checkout provides the adopted scoring records and `wabi_ledger.cube_scoring`. See the [evaluation contract](../../../developers/scenarios/balancing_cube/evaluation.md).
 
 The `onepiece` extra is for reproducing historical snapshots in a separate environment with the pinned release wheel. MJX needs the `gpu` extra and a compatible CUDA environment. Isaac requires its separate runtime and conversion tools. See [developer setup](../../../developers/setup.md).
 
