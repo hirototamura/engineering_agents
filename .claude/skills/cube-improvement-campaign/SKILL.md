@@ -7,7 +7,7 @@ description: Run a recursive improvement campaign for the self-balancing Cube. U
 
 This skill runs the Engineering Agents `balancing_cube` design loop for the number of iterations that the user specifies. It uses an exact Wabi Ledger version as the system-model source. It writes the complete simulation specification to the campaign folder before the first simulation, and it does not change that specification after the campaign starts.
 
-Wabi Ledger is the current name of the record core. Its GitHub repository is `hirototamura/wabi_record`. Older checkouts use the folder names `wabi_record` or `one-piece`, and the Python packages `wabi_record` or `onepiece`. The helper accepts all of these names.
+Wabi Ledger is the current name of the record core. Its GitHub repository is `hirototamura/wabi_ledger` (formerly `hirototamura/wabi_record`; GitHub redirects the old URL). Older checkouts use the folder names `wabi_record` or `one-piece`, and the Python packages `wabi_record` or `onepiece`. The helper accepts all of these names.
 
 The helper is [scripts/campaign.py](scripts/campaign.py). It uses only the Python standard library. It calls Engineering Agents and Wabi Ledger through the Python interpreter that you select with `--python`. Run it from the Engineering Agents checkout root:
 
@@ -31,7 +31,7 @@ Search the workspace that the user names. If the user names no workspace, use th
 python "$CAMPAIGN" find-ledger /path/to/workspace
 ```
 
-The command lists Git checkouts that contain `projects/balancing-cube/store`, with their commit, branch, remote and tracked changes. If it finds more than one checkout, ask the user which checkout to use. If it finds none, ask the user for the path or for permission to clone `https://github.com/hirototamura/wabi_record` into the workspace. The GitHub repository and its usual checkout folder keep the name `wabi_record`; the package, CLI and product name are Wabi Ledger.
+The command lists Git checkouts that contain `projects/balancing-cube/store`, with their commit, branch, remote and tracked changes. If it finds more than one checkout, ask the user which checkout to use. If it finds none, ask the user for the path or for permission to clone `https://github.com/hirototamura/wabi_ledger` into the workspace as `wabi_ledger`. An existing checkout whose `origin` still names `wabi_record` works through the GitHub redirect; offer to update it with `git remote set-url origin https://github.com/hirototamura/wabi_ledger`.
 
 ## 2. Confirm the version with the user
 
