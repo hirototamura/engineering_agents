@@ -7,12 +7,15 @@ import json
 from pathlib import Path
 import zipfile
 
+from restore_workspace import RECORD_DIRECTORY, _record_directory
+
+RECORD_PACK = "wabi-ledger-evidence-objects"
 PACKS = {
     "engineering-agents-results": [
         "engineering_agents/experiments/eclss/results",
         "engineering_agents/experiments/balancing_cube/results",
     ],
-    "onepiece-evidence-objects": ["one-piece/projects/balancing-cube/store/commits"],
+    RECORD_PACK: [f"{RECORD_DIRECTORY}/projects/balancing-cube/store/commits"],
     "cube-results": ["balancing-cube-simulation/results"],
     "research-reports": ["reports"],
     "cad-source-inputs": ["Self balancing cube (cubli) - 6695891", "Self_Balancing_Cube_BOM.xlsx"],
@@ -39,17 +42,20 @@ def main():
         with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=3) as archive:
             for root in roots:
                 source = args.workspace / root
+                if name == RECORD_PACK:
+                    source = args.workspace / _record_directory(args.workspace) / Path(root).relative_to(RECORD_DIRECTORY)
                 if not source.exists():
                     raise FileNotFoundError(source)
                 for path in sorted(source.rglob("*")) if source.is_dir() else [source]:
                     rel = path.relative_to(args.workspace)
                     if not path.is_file() or path.is_symlink() or not allowed(rel):
                         continue
-                    if name == "onepiece-evidence-objects" and "objects" not in rel.parts:
+                    if name == RECORD_PACK and "objects" not in rel.parts:
                         continue  # Canonical records are in Git; indexes are rebuilt.
                     if (path.suffix in {".zip", ".gz"}) != (name == "downloadable-archives"):
                         continue  # Keep original downloadable files in a separate pack.
-                    archive.write(path, rel.as_posix())
+                    archived_path = Path(RECORD_DIRECTORY, *rel.parts[1:]) if name == RECORD_PACK else rel
+                    archive.write(path, archived_path.as_posix())
                     count += 1
         with dest.open("rb") as stream:
             sha = hashlib.file_digest(stream, "sha256").hexdigest()

@@ -26,7 +26,7 @@ CPU のみでも `status: completed` になれますが、選択は `provisional
 
 `frozen-snapshot.json`、`environment.json`、`policy-initial.json` は入力です。`candidates/candidate-NNN/compiled.json` と `result.json` は評価候補を残します。`round-NN/` は完了段階に応じて SSOT context、prompt/proposal、policy を保存し、failed/rejected/pending 記録は未完了の証拠を保持します。`validation/` は独立検証の設計と結果です。
 
-`design_proposals.json` は選択証拠と引き渡し案です。`onepiece-outbox.json`、`sync-status.json`、`publication/summary.json` はローカル証拠と One Piece への配送を分けます。公開待ちで次の提案作業が止まっても、ローカル記録と永続 outbox は残ります。任意の `memory/episodes.jsonl` は設計助言の文脈であり、検証の権限ではありません。
+`design_proposals.json` は選択証拠と引き渡し案です。`onepiece-outbox.json`、`sync-status.json`、`publication/summary.json` はローカル証拠と Wabi Ledger への配送を分けます。公開待ちで次の提案作業が止まっても、ローカル記録と永続 outbox は残ります。任意の `memory/episodes.jsonl` は設計助言の文脈であり、検証の権限ではありません。
 
 ## Isaac の証拠の限界
 

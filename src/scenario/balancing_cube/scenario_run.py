@@ -11,7 +11,7 @@ class BalancingCubeScenario:
     def run(self, output_dir=None, overrides=None, recreate_output=False,
             run_id=None, results_root=None, force=False, apply_proposals_path=None,
             design_history=None, on_step=None, on_phase=None, **kwargs):
-        from integrations.one_piece.mechanical_bridge import MechanicalBridge
+        from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge
         from scenario.runner import load_scenario_config
         from scenario.jobs.resolve import default_results_root, sanitize_run_id
         from core.llm.factory import build_llm_client

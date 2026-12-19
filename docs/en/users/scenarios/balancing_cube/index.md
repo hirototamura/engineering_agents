@@ -1,6 +1,6 @@
 # Balancing cube
 
-Use this scenario to investigate bounded mechanical design changes for a balancing cube. Requirements, reference design, controller, trial matrices, seeds, and verification criteria come from a frozen One Piece single source of truth (SSOT) snapshot. A model-generated proposal cannot rewrite those requirements or the verifier.
+Use this scenario to investigate bounded mechanical design changes for a balancing cube. Requirements, reference design, controller, trial matrices, seeds, and verification criteria come from a frozen Wabi Ledger single source of truth (SSOT) snapshot. A model-generated proposal cannot rewrite those requirements or the verifier.
 
 A normal run screens the reference and candidates using native MuJoCo. It selects an exploration candidate, evaluates a separate frozen validation matrix, and can compare MJX GPU results. An optional Isaac workflow exports the same frozen model for separate contact simulation campaigns. These forms of evidence have different limits.
 

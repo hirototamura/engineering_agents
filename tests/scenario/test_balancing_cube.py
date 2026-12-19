@@ -386,7 +386,7 @@ def test_cpu_import_does_not_load_jax_in_clean_process():
 
 def ssot_bridge(tmp_path):
     onepiece = pytest.importorskip("onepiece")
-    from integrations.one_piece.mechanical_bridge import MechanicalBridge
+    from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge
     source = snapshot()
     requirement = onepiece.make_record(project_id="balancing-cube", id="R-TEST", kind="requirement",
                                        data=source["requirements"][0])
@@ -416,7 +416,7 @@ def ssot_bridge(tmp_path):
 
 def test_bridge_resolves_controller_design_plant_from_exact_source_revision(tmp_path):
     import onepiece
-    from integrations.one_piece.mechanical_bridge import MechanicalBridge
+    from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge
     bridge = ssot_bridge(tmp_path)
     records = bridge.store.records("balancing-cube")
     source = next(r for r in records if r["id"] == "cube.simulation.snapshot")
@@ -492,7 +492,7 @@ def test_requested_run_id_connects_results_memory_and_onepiece(tmp_path, monkeyp
 def test_agent_context_excludes_acceptance_runs_before_design_and_evidence_limits(tmp_path):
     onepiece = pytest.importorskip("onepiece")
     bridge = ssot_bridge(tmp_path)
-    exclusions = json.loads((Path(__file__).parents[2] / "src/integrations/one_piece/agent_context_exclusions.json").read_text())
+    exclusions = json.loads((Path(__file__).parents[2] / "src/integrations/wabi_ledger/agent_context_exclusions.json").read_text())
     acceptance_id = exclusions["excluded_run_ids"][0]
     records = [
         onepiece.make_record(project_id="balancing-cube", id=f"{acceptance_id}.candidate.1",

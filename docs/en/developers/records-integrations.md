@@ -32,12 +32,12 @@ The arrows show information ownership, not a universal connector implementation.
 
 Provenance event mappings are documented with their owning [scrubber](scenarios/scrubber_degradation/implementation.md) and [SSOS](scenarios/ssos_eclss_loop/implementation.md) implementations. The exact-record outbox belongs to [cube](scenarios/balancing_cube/implementation.md).
 
-## One Piece boundaries
+## Wabi Ledger boundaries
 
-[integrations/one_piece/client.py](https://github.com/hirototamura/engineering_agents/blob/main/src/integrations/one_piece/client.py) builds local provenance from recorded events, messages, and design states for scrubber and SSOS. Their runners catch export errors, log a warning, and retain the run with a provenance record count. A completed simulation therefore does not imply successful provenance export.
+[integrations/wabi_ledger/client.py](https://github.com/hirototamura/engineering_agents/blob/main/src/integrations/wabi_ledger/client.py) builds local provenance from recorded events, messages, and design states for scrubber and SSOS. Their runners catch export errors, log a warning, and retain the run with a provenance record count. A completed simulation therefore does not imply successful provenance export.
 
-[MechanicalBridge](https://github.com/hirototamura/engineering_agents/blob/main/src/integrations/one_piece/mechanical_bridge.py) resolves cube inputs from exact project, snapshot, and record revisions. The cube must not copy authoritative model or requirements into local defaults. Agent context is a projection of revisioned data, with exclusions and source references retained. A changed snapshot requires a new run.
+[MechanicalBridge](https://github.com/hirototamura/engineering_agents/blob/main/src/integrations/wabi_ledger/mechanical_bridge.py) resolves cube inputs from exact project, snapshot, and record revisions. The cube must not copy authoritative model or requirements into local defaults. Agent context is a projection of revisioned data, with exclusions and source references retained. A changed snapshot requires a new run.
 
 `MechanicalOutbox` records pending publication and artifact references for retry. Cube synchronization failures stop further design or make final delivery inconclusive, while preserving local retry evidence. The executor does not modify a synchronized mechanical summary just to acknowledge its publication; final delivery status is reported separately.
 
-When changing integration behavior, preserve identity, revisions, digests, source links, and retry idempotence. Use `tests/integrations/test_one_piece_recovery_provenance.py`, `test_balancing_cube_import.py`, and the bridge/synchronization regressions in `tests/scenario/test_balancing_cube.py`. Historical imports and analysis reports remain separate from current authoritative inputs.
+When changing integration behavior, preserve identity, revisions, digests, source links, and retry idempotence. Use `tests/integrations/test_wabi_ledger_recovery_provenance.py`, `test_balancing_cube_import.py`, and the bridge/synchronization regressions in `tests/scenario/test_balancing_cube.py`. Historical imports and analysis reports remain separate from current authoritative inputs.

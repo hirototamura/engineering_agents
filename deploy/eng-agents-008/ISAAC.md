@@ -2,7 +2,7 @@
 
 Validation: [compact receipt](validation-20261023.json) and
 [private checksummed logs/images](https://github.com/hirototamura/balancing-cube-simulation/releases/tag/isaac-development-20261023).
-Engineering Agents: 1,187 passed / 4 skipped; One-Piece: 97 passed;
+Engineering Agents: 1,187 passed / 4 skipped; Wabi Ledger: 97 passed;
 standalone simulator: 105 passed / 2 skipped plus 90 subtests; website build
 and both Node test files passed. MJX/EGL, Blender OptiX, two Cartpole PPO
 iterations, and the PhysX/CUDA/RTX camera probe passed on GPU 6.
@@ -76,7 +76,7 @@ the latter may limit throughput. No performance benchmark is claimed.
 ## Development sequence and limits
 
 1. Confirm the cube's native MuJoCo/MJX behavior at the fixed timestep against
-   the human-reviewed One-Piece requirements.
+   the human-reviewed Wabi Ledger requirements.
 2. Import the lower-face three-wheel CAD into Isaac Sim with reviewed units,
    mass/inertia, joints, collisions, motor limits and sensor timing. STLs alone
    do not supply those physical properties.

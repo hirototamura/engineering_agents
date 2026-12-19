@@ -32,12 +32,12 @@ flowchart LR
 
 来歴のイベント対応は担当する[スクラバー](scenarios/scrubber_degradation/implementation.md)と [SSOS](scenarios/ssos_eclss_loop/implementation.md) の実装で説明します。厳密なレコードの送信箱は[キューブ](scenarios/balancing_cube/implementation.md)が持ちます。
 
-## One Piece との境界
+## Wabi Ledger との境界
 
-[integrations/one_piece/client.py](https://github.com/hirototamura/engineering_agents/blob/main/src/integrations/one_piece/client.py) はスクラバーと SSOS のイベント、メッセージ、設計状態からローカルの来歴を作ります。ランナーは出力エラーを捕捉して警告し、来歴件数とともに実行結果を保持します。シミュレーション完了は来歴出力の成功を意味しません。
+[integrations/wabi_ledger/client.py](https://github.com/hirototamura/engineering_agents/blob/main/src/integrations/wabi_ledger/client.py) はスクラバーと SSOS のイベント、メッセージ、設計状態からローカルの来歴を作ります。ランナーは出力エラーを捕捉して警告し、来歴件数とともに実行結果を保持します。シミュレーション完了は来歴出力の成功を意味しません。
 
-[MechanicalBridge](https://github.com/hirototamura/engineering_agents/blob/main/src/integrations/one_piece/mechanical_bridge.py) はプロジェクト、スナップショット、レコードの版を指定してキューブの入力を解決します。正本のモデルと要件をローカルの既定値へ複写してはいけません。エージェント向けコンテキストは版付きデータの投影であり、除外規則と出典を保持します。スナップショット変更には新しい実行が必要です。
+[MechanicalBridge](https://github.com/hirototamura/engineering_agents/blob/main/src/integrations/wabi_ledger/mechanical_bridge.py) はプロジェクト、スナップショット、レコードの版を指定してキューブの入力を解決します。正本のモデルと要件をローカルの既定値へ複写してはいけません。エージェント向けコンテキストは版付きデータの投影であり、除外規則と出典を保持します。スナップショット変更には新しい実行が必要です。
 
 `MechanicalOutbox` は再送のために未送信の記録と成果物参照を保存します。キューブの同期失敗は次の設計を止めるか最終配信を不確定にし、ローカルの再送証拠を残します。実行器は送信の了承を記すために同期済みの機械系要約を書き換えず、最終配信状態を別に報告します。
 
-変更時は識別子、版、ダイジェスト、出典、再送の冪等性を保ちます。`tests/integrations/test_one_piece_recovery_provenance.py`、`test_balancing_cube_import.py`、`tests/scenario/test_balancing_cube.py` のブリッジ・同期の回帰テストを使います。過去データの取り込みや分析レポートは、現在の正本入力と分離してください。
+変更時は識別子、版、ダイジェスト、出典、再送の冪等性を保ちます。`tests/integrations/test_wabi_ledger_recovery_provenance.py`、`test_balancing_cube_import.py`、`tests/scenario/test_balancing_cube.py` のブリッジ・同期の回帰テストを使います。過去データの取り込みや分析レポートは、現在の正本入力と分離してください。

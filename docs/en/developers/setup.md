@@ -25,6 +25,6 @@ python -m mkdocs build --strict
 
 The first command covers the ordinary test suite. Live SSOS tests under `tests/e2e` need Docker, ROS2, and `SSOS_E2E=1`; they are a separate environment. Simulator-dependent tests may skip when optional packages or hardware are absent. Inspect skips when they affect your change.
 
-Install only the dependencies required by your change: `.[mujoco]` for native MuJoCo, `.[gpu]` for the pinned MJX/JAX stack, and `.[onepiece]` for the One Piece package. These groups have distinct numerical requirements; use a suitable separate environment when needed. LLM modes also require a reachable configured provider. Routine source and documentation work does not require running an experiment.
+Install `.[mujoco]` for native MuJoCo and `.[gpu]` for the pinned MJX/JAX stack. For the current record package, install the sibling checkout with `python -m pip install -e ../wabi_ledger`. The `.[onepiece]` extra installs the historical wheel for use in a separate environment. LLM modes also require a reachable configured provider.
 
 Read [architecture](architecture.md) before moving modules. Choose the regression checks for your task from [contributing](contributing.md), then use the relevant [scenario implementation guide](scenarios/index.md). End-user prerequisites and run procedures remain in the [user documentation](../users/index.md).

@@ -1,6 +1,6 @@
 # Cube implementation
 
-The [scenario runner](https://github.com/hirototamura/engineering_agents/blob/main/src/scenario/balancing_cube/scenario_run.py) requires a configured One Piece store and exact snapshot identity. `MechanicalBridge` verifies store integrity, resolves exact requirement/KDP/model references, and retains comparison/controller design-plant provenance. `BalancingCubeAdapter` freezes the resolved data and code digests. A changed context revision requires a new run.
+The [scenario runner](https://github.com/hirototamura/engineering_agents/blob/main/src/scenario/balancing_cube/scenario_run.py) requires a configured Wabi Ledger store and exact snapshot identity. `MechanicalBridge` verifies store integrity, resolves exact requirement/KDP/model references, and retains comparison/controller design-plant provenance. `BalancingCubeAdapter` freezes the resolved data and code digests. A changed context revision requires a new run.
 
 ## EN → PI → R → E data flow
 
@@ -8,7 +8,7 @@ The original mechanical walkthrough separates the fast physical controller from 
 
 ```mermaid
 flowchart TD
-    SS["Exact One Piece snapshot and source revisions"] --> EN["EN: reset and verify frozen model/code digests"]
+    SS["Exact Wabi Ledger snapshot and source revisions"] --> EN["EN: reset and verify frozen model/code digests"]
     EN --> PI["PI: context projection, memory, bounded proposal"]
     PI --> C["Trusted mechanical/controller compiler"]
     C --> R["R: fixed trial matrix, native reference and requested MJX"]
@@ -29,7 +29,7 @@ The feedback controller executes inside each rollout using frozen numerical gain
 
 ## Controller algorithm change policy
 
-One Piece records the authorized software edit boundary in
+Wabi Ledger records the authorized software edit boundary in
 `cube.change-contract.control-algorithm@refined-20261115-1`. It permits future
 algorithm changes in the reference `balancing-cube-simulation/balancing_cube/control.py`.
 This is a policy definition; the current proposal schema still accepts gain
@@ -88,7 +88,7 @@ Constructed compiler input, valid only for a snapshot that declares this family 
 
 `workflow.py` supports budgeted specialist/critic/synthesis handoffs and saves their artifacts. `memory.py` records measured episodes, rejected proposals, configuration digests, and source references; retrieval is bounded and does not establish causal claims. Full revisioned context remains inspectable separately from its compact prompt projection.
 
-Runs refuse nonempty output directories. Inputs and synchronized summaries are immutable evidence. A durable outbox preserves exact records and artifact references for retry; pending synchronization can stop a later design round or make final delivery inconclusive. Keep the physical runner independent of the One Piece package.
+Runs refuse nonempty output directories. Inputs and synchronized summaries are immutable evidence. A durable outbox preserves exact records and artifact references for retry; pending synchronization can stop a later design round or make final delivery inconclusive. Keep the physical runner independent of the Wabi Ledger package.
 
 ## Joint changes require a complete 2 × 2 comparison
 
@@ -133,7 +133,7 @@ flowchart TD
     Q --> P["Bounded prompt projection"]
     P --> D["Next proposal; hypotheses remain unverified"]
     D --> A
-    S["One Piece requirements and revisions"] --> P
+    S["Wabi Ledger requirements and revisions"] --> P
 ```
 
 `EngineeringMemory` validates sequence, episode identity, record/feedback digests, and previous-record linkage on read. Writes use a file lock, append, flush, and `fsync`; repeated identical episode identities are idempotent and conflicting content is rejected. Retrieval is deterministic rather than embedding-based. Oversized measured episodes are explicitly omitted, not numerically truncated. The complete journal remains available; prompt length is measured in serialized characters, separately from the workflow's token budget.
@@ -146,7 +146,7 @@ flowchart TD
 sequenceDiagram
     participant L as Design loop
     participant O as MechanicalOutbox
-    participant S as One Piece store
+    participant S as Wabi Ledger store
     L->>O: enqueue exact record and artifact digests
     O->>O: Persist pending record before delivery
     L->>O: flush()

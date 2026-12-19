@@ -18,7 +18,7 @@ from core.event_log import EventLog
 from core.scenario import Scenario
 from environment.ssos.eclss.backend import EclssBackend
 from environment.ssos.eclss.types import EclssTelemetrySnapshot
-from integrations.one_piece import export_run_provenance
+from integrations.wabi_ledger import export_run_provenance
 from scenario.agents.eclss_loop_types import EclssLoopObservation
 from scenario.agents.ssos_eclss_loop_team import SsosEclssLoopTeam
 from scenario.agents.ssos_post_run_design import (
@@ -689,7 +689,7 @@ class SsosEclssLoopScenario(Scenario):
             with provenance_path.open(encoding="utf-8") as f:
                 provenance_count = sum(1 for line in f if line.strip())
         except Exception as exc:
-            logger.warning("One Piece provenance export failed: %s", exc)
+            logger.warning("Wabi Ledger provenance export failed: %s", exc)
         summary["provenance_path"] = str(provenance_path)
         summary["provenance_record_count"] = provenance_count
         log.write_summary(summary)

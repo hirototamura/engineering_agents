@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-from integrations.one_piece.mechanical_bridge import MechanicalBridge, atomic_json
+from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge, atomic_json
 from scenario.balancing_cube.loop import run_design_loop
 
 

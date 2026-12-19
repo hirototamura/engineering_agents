@@ -26,7 +26,7 @@ CPU-only success can be `status: completed` while the selection remains `provisi
 
 `frozen-snapshot.json`, `environment.json`, and `policy-initial.json` identify inputs. `candidates/candidate-NNN/compiled.json` and `result.json` retain each evaluated design. Completed phases under `round-NN/` retain SSOT context, prompt/proposal, and policy records; failed/rejected/pending records preserve unfinished work. `validation/` holds the independent compiled design and results.
 
-`design_proposals.json` contains selection evidence and the proposed handoff. `onepiece-outbox.json`, `sync-status.json`, and `publication/summary.json` distinguish local evidence from delivery to One Piece. A pending publication can stop further proposal work while preserving local records and the durable outbox. Optional `memory/episodes.jsonl` is advisory design context, not verification authority.
+`design_proposals.json` contains selection evidence and the proposed handoff. `onepiece-outbox.json`, `sync-status.json`, and `publication/summary.json` distinguish local evidence from delivery to Wabi Ledger. A pending publication can stop further proposal work while preserving local records and the durable outbox. Optional `memory/episodes.jsonl` is advisory design context, not verification authority.
 
 ## Isaac evidence limits
 

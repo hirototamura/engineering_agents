@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "record_type": "SsotProvenanceRecord",
-  "description": "Minimal One Piece provenance subset for ECLSS MVP",
+  "description": "Minimal Wabi Ledger provenance subset for ECLSS MVP",
   "required_fields": [
     "record_id",
     "run_id",

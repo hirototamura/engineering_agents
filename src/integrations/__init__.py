@@ -1,1 +1,1 @@
-"""Top-level integration packages (One Piece provenance, etc.)."""
+"""Top-level integration packages (Wabi Ledger provenance, etc.)."""

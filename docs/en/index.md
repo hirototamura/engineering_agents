@@ -35,7 +35,7 @@ The [developer guide](developers/index.md) serves contributors changing the repo
 
 - [scrubber_degradation](users/scenarios/scrubber_degradation/index.md): scrubber degradation, power-assisted recovery, and design proposals.
 - [ssos_eclss_loop](users/scenarios/ssos_eclss_loop/index.md): life-support operations and capacity design iterations.
-- [balancing_cube](users/scenarios/balancing_cube/index.md): mechanical and control design against One-Piece requirements.
+- [balancing_cube](users/scenarios/balancing_cube/index.md): mechanical and control design against Wabi Ledger requirements.
 
 These are equal-status bundled instances. The current implementation registers and runs scenarios inside the repository. Connecting external scenarios is a [development goal](developers/development/external-scenarios.md).
 

@@ -17,9 +17,9 @@ export function renderArticle(language, input) {
   if (!settings) throw new Error(`Unsupported article language: ${language}`);
   const boundary = input.indexOf('<script id="research-evidence"');
   if (boundary < 0) throw new Error('Missing embedded article evidence');
-  // Edit only document metadata/navigation. Preserve all measured data and
-  // interactive code byte for byte after the embedded-evidence boundary.
-  let prefix = input.slice(0, boundary);
+  // Update the displayed introduction while preserving the imported article,
+  // measured data, and interactive code.
+  let prefix = input.slice(0, boundary).replaceAll('One-Piece', 'Wabi Ledger');
   const suffix = input.slice(boundary);
   const otherFile = files[settings.other];
   const linkPattern = new RegExp(`<a href="${otherFile.replaceAll('.', '\\.')}" lang="${language}">`);

@@ -1,6 +1,6 @@
 """Run the predeclared ten-round workflow study through normal EA dispatch.
 
-Both arms receive isolated copies of one immutable initial One-Piece store,
+Both arms receive isolated copies of one immutable initial Wabi Ledger store,
 identical historical seed runs and a common starting proposal. Fresh-seed audit
 conditions are withheld from prompt construction until both arms finish.
 """
@@ -18,7 +18,8 @@ import subprocess
 import sys
 import time
 
-from integrations.one_piece.mechanical_bridge import MechanicalBridge, atomic_json
+from integrations.wabi_ledger._package import record_module
+from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge, atomic_json
 from scenario.balancing_cube.adapter import BalancingCubeAdapter
 from scenario.balancing_cube.design import digest
 from scenario.balancing_cube.workflow import ROLE_CAPS
@@ -37,7 +38,8 @@ def clone_store(source, destination):
 
 def run(input_manifest, output):
     from core.llm.factory import build_llm_client
-    from onepiece import Store, make_record
+    Store = record_module().Store
+    make_record = record_module().make_record
     from scenario.runner import run_scenario
     from environment.mujoco.multi_gpu import shutdown_workers
     plan = json.loads(Path(input_manifest).read_text())
@@ -51,7 +53,7 @@ def run(input_manifest, output):
     store = Store(initial_store)
     check = store.check('balancing-cube')
     if not check['ok']:
-        raise ValueError('Initial One-Piece integrity check failed')
+        raise ValueError('Initial Wabi Ledger integrity check failed')
     initial_proposal = Path(plan['initial_proposal_path']).resolve()
     if hashlib.sha256(initial_proposal.read_bytes()).hexdigest() != plan['initial_proposal_sha256']:
         raise ValueError('Starting design hash mismatch')

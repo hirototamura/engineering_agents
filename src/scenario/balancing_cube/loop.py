@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from uuid import uuid4
 
-from integrations.one_piece.mechanical_bridge import atomic_json
+from integrations.wabi_ledger.mechanical_bridge import atomic_json
 from scenario.jobs.resolve import sanitize_run_id
 from .adapter import BalancingCubeAdapter, RolloutDeadlineExceeded, RolloutExecutionFailed
 from .design import CONTROL_BOUNDS, MECHANICAL_BOUNDS, digest
@@ -49,7 +49,7 @@ def _proposal(client, prompt, *, deadline):
 
 
 def _compact_agent_context(context, snapshot):
-    """Project the full, archived One-Piece context into a token-bounded PI view."""
+    """Project the full, archived Wabi Ledger context into a token-bounded PI view."""
     def pick(data, keys):
         return {key: data[key] for key in keys if key in data}
 
@@ -181,7 +181,7 @@ def _compact_agent_context(context, snapshot):
                                  "revision": snapshot.get("source_snapshot_ref", {}).get("revision")},
         "snapshot_ref": context.get("snapshot_ref"),
         "context_digest": digest(context),
-        "semantics": "Requirements are One-Piece controlled draft text with exact revisions. Draft approval is pending. Numerical runs do not establish physical compliance.",
+        "semantics": "Requirements are Wabi Ledger controlled draft text with exact revisions. Draft approval is pending. Numerical runs do not establish physical compliance.",
         "counts": {"records_available": context.get("counts", {}).get("project_records"),
                    "records_in_full_context": context.get("counts", {}).get("returned"),
                    "records_in_pi_view": len(compact_records),
@@ -276,7 +276,7 @@ def run_design_loop(*, snapshot, output_dir, llm_client, rounds=5, max_candidate
     def publish(kind, id, data, path, *, targets=None, extra_artifacts=()):
         if not outbox:
             return None
-        # derive is same-kind ancestry in One Piece. Cross-kind simulation
+        # derive is same-kind ancestry in Wabi Ledger. Cross-kind simulation
         # inputs are exact data references rather than invalid ancestry edges.
         data = {**data, "snapshot_ref": {"id": snapshot_record["id"], "revision": snapshot_record["revision"]}}
         links = list(targets or [])
@@ -413,7 +413,7 @@ def run_design_loop(*, snapshot, output_dir, llm_client, rounds=5, max_candidate
             context["counts"]["records_in_pi_view"] = len(context["records"])
             context["memory_projection"] = {"english_requirements": True, "older_policy_records_omitted": len(older),
                 "episodic_records_replaced_by_retrieval": [{"id": r["id"], "revision": r["revision"], "kind": r["kind"]} for r in replaced],
-                "full_context_artifact": "ssot-context.json", "source_authority": "unchanged exact One-Piece revisions"}
+                "full_context_artifact": "ssot-context.json", "source_authority": "unchanged exact Wabi Ledger revisions"}
         context_digest = digest(full_context)
         prompt_data = {"stage": "PI", "policy": policy, "context_data": context,
                        "source_context_digest": context_digest,

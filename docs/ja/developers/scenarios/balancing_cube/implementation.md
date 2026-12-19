@@ -1,6 +1,6 @@
 # キューブの実装
 
-[シナリオランナー](https://github.com/hirototamura/engineering_agents/blob/main/src/scenario/balancing_cube/scenario_run.py) は設定した One Piece ストアと厳密なスナップショット識別を要求します。`MechanicalBridge` はストアの完全性を検査し、要件・KDP・モデルの版を解決し、比較設計と制御器の設計用プラントの来歴を保持します。`BalancingCubeAdapter` は解決済みデータとコードのダイジェストを固定します。コンテキストの版変更には新しい実行が必要です。
+[シナリオランナー](https://github.com/hirototamura/engineering_agents/blob/main/src/scenario/balancing_cube/scenario_run.py) は設定した Wabi Ledger ストアと厳密なスナップショット識別を要求します。`MechanicalBridge` はストアの完全性を検査し、要件・KDP・モデルの版を解決し、比較設計と制御器の設計用プラントの来歴を保持します。`BalancingCubeAdapter` は解決済みデータとコードのダイジェストを固定します。コンテキストの版変更には新しい実行が必要です。
 
 ## EN → PI → R → E のデータフロー
 
@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart TD
-    SS["One Piece の厳密なスナップショットと出典の版"] --> EN["EN: モデル・コードの固定確認とリセット"]
+    SS["Wabi Ledger の厳密なスナップショットと出典の版"] --> EN["EN: モデル・コードの固定確認とリセット"]
     EN --> PI["PI: コンテキスト投影、記憶、範囲付き提案"]
     PI --> C["信頼する機械・制御コンパイラ"]
     C --> R["R: 固定試行行列、native 基準と要求した MJX"]
@@ -29,7 +29,7 @@ flowchart TD
 
 ## 制御アルゴリズムの変更方針
 
-One Pieceの `cube.change-contract.control-algorithm@refined-20261115-1` に、ソフトウェアの変更可能範囲を記録する。
+Wabi Ledgerの `cube.change-contract.control-algorithm@refined-20261115-1` に、ソフトウェアの変更可能範囲を記録する。
 将来のアルゴリズム変更は、参照元の `balancing-cube-simulation/balancing_cube/control.py` を対象とする。
 今回は方針の定義であり、現行の提案スキーマは引き続きゲインのパラメータのみを受け付ける。
 コードの提案・実行とnative/MJXへの接続は次段階で実装する。力学、観測、アクチュエータの限界、試験条件、評価は変更範囲に含めない。
@@ -84,7 +84,7 @@ I_transverse = ¼ m (r² + rᵢ²) + m t²/12 + 回転子の横慣性
 
 `workflow.py` は上限付きで専門家・批評・統合を受け渡し、成果物を保存します。`memory.py` は測定エピソード、拒否提案、設定ダイジェスト、出典を保存します。検索は量を制限し、因果を確立しません。版付きの全コンテキストは小さなプロンプト投影とは別に確認できます。
 
-空でない出力先は拒否します。入力と同期済み要約は不変の証拠です。永続的な送信箱は厳密なレコードと成果物参照を再送用に保持します。未同期は後続の設計を止めるか、最終配信を不確定にします。物理ランナーは One Piece パッケージから独立させます。
+空でない出力先は拒否します。入力と同期済み要約は不変の証拠です。永続的な送信箱は厳密なレコードと成果物参照を再送用に保持します。未同期は後続の設計を止めるか、最終配信を不確定にします。物理ランナーは Wabi Ledger パッケージから独立させます。
 
 ## 同時変更には完全な 2 × 2 比較が必要
 
@@ -129,7 +129,7 @@ flowchart TD
     Q --> P["上限付きのプロンプト投影"]
     P --> D["次の提案。仮説は未検証のまま"]
     D --> A
-    S["One Piece の要件と版"] --> P
+    S["Wabi Ledger の要件と版"] --> P
 ```
 
 `EngineeringMemory` は読み込み時に順序、識別、レコード・測定のダイジェスト、前レコードとの連鎖を検査します。書き込みはファイルロック、追記、flush、`fsync` を使い、同一内容・同一識別の再送は冪等、不一致は拒否します。検索は決定論的で、埋め込みを使いません。大きすぎる測定エピソードは省略を明示し、数値を途中で切りません。全履歴は残り、文字数の上限はワークフローのトークン上限と別に測ります。
@@ -142,7 +142,7 @@ flowchart TD
 sequenceDiagram
     participant L as 設計ループ
     participant O as MechanicalOutbox
-    participant S as One Piece ストア
+    participant S as Wabi Ledger ストア
     L->>O: 厳密なレコードと成果物ダイジェストを enqueue
     O->>O: 配信前に pending を保存
     L->>O: flush()

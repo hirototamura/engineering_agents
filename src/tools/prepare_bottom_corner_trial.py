@@ -11,13 +11,17 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
+from integrations.wabi_ledger._package import record_module
+
 REVISION = "bottom-corner-000-20261017-3"
 PROJECT = "balancing-cube"
 
 
 def prepare(store, output):
-    from onepiece.model import make_record, ref, digest
-    from onepiece.store import current_records
+    make_record = record_module("model").make_record
+    ref = record_module("model").ref
+    digest = record_module("model").digest
+    current_records = record_module("store").current_records
 
     output = Path(output)
     if output.exists():
@@ -164,7 +168,7 @@ def prepare(store, output):
 
 
 def main():
-    from onepiece import Store
+    Store = record_module().Store
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--store", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -177,7 +181,7 @@ def main():
         check = store.check(PROJECT)
         (args.output / "import-receipt.json").write_text(json.dumps({"import": result, "check": check}, indent=2) + "\n")
         if not check["ok"]:
-            raise RuntimeError("One-Piece check failed")
+            raise RuntimeError("Wabi Ledger check failed")
         print(json.dumps({"import": result, "check": check}, indent=2))
 
 
