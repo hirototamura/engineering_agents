@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 
-from integrations.wabi_record._package import record_module
+from integrations.wabi_ledger._package import record_module
 
 
 def requirement_mode(snapshot):

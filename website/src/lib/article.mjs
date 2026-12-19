@@ -19,7 +19,7 @@ export function renderArticle(language, input) {
   if (boundary < 0) throw new Error('Missing embedded article evidence');
   // Update the displayed introduction while preserving the imported article,
   // measured data, and interactive code.
-  let prefix = input.slice(0, boundary).replaceAll('One-Piece', 'Wabi Record');
+  let prefix = input.slice(0, boundary).replaceAll('One-Piece', 'Wabi Ledger');
   const suffix = input.slice(boundary);
   const otherFile = files[settings.other];
   const linkPattern = new RegExp(`<a href="${otherFile.replaceAll('.', '\\.')}" lang="${language}">`);

@@ -11,7 +11,7 @@ import subprocess
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-RECORD_DIRECTORY = "wabi_record"
+RECORD_DIRECTORY = "wabi_ledger"
 LEGACY_RECORD_DIRECTORY = "one-piece"
 
 

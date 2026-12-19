@@ -16,11 +16,11 @@ evidence. The three bundled scenarios are equal-status instances of this effort.
   revisions; supervision retains authority until the requirements are revised.
 - Separate design proposals, applied changes, simulated evidence, and physical
   validation. LLM explanations and dashboard previews do not establish pass/fail.
-- Requirements come from the selected scenario's authoritative contract. Wabi Record
+- Requirements come from the selected scenario's authoritative contract. Wabi Ledger
   integration is scenario-specific; provenance export does not imply SSOT input.
 - Keep evidence, effective inputs, rejected candidates, and failure states auditable.
 - Follow the dependency direction `tools → scenario → environment → core`.
-  Scenario code calls `integrations/wabi_record`; do not import upward or put LLM /
+  Scenario code calls `integrations/wabi_ledger`; do not import upward or put LLM /
   Persona logic in environment implementations.
 - Do not assume identical modes, proposal schemas, evaluation, or output handling
   across scenarios. External scenario loading is not yet implemented.
@@ -37,7 +37,7 @@ python -m pytest --ignore=tests/e2e
 mkdocs build --strict
 ```
 
-Optional MuJoCo / Wabi Record / GPU tests require the corresponding extras and
+Optional MuJoCo / Wabi Ledger / GPU tests require the corresponding extras and
 services. Live `tests/e2e` needs SSOS Docker / ROS2 with `SSOS_E2E=1`. Treat a local
 CLI smoke as a check of its declared path; full acceptance follows the selected
 scenario's regression kit.

@@ -1,6 +1,6 @@
 """Versioned SSOT input and durable outbox for mechanical design scenarios.
 
-The physical runner never imports Wabi Record. Scenario orchestration uses this
+The physical runner never imports Wabi Ledger. Scenario orchestration uses this
 adapter; a failed sync leaves a durable outbox entry and the run evidence intact.
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ import json
 import os
 from pathlib import Path
 
-from integrations.wabi_record._package import record_module
+from integrations.wabi_ledger._package import record_module
 
 
 _CONTEXT_EXCLUSIONS = Path(__file__).with_name("agent_context_exclusions.json")
@@ -41,7 +41,7 @@ class MechanicalBridge:
         selected = next((r for r in all_records if r["kind"] == "simulation_snapshot"
                          and r["id"] == self.snapshot_id and r["revision"] == self.snapshot_revision), None)
         if selected is None:
-            raise ValueError("A versioned simulation snapshot must first be imported into Wabi Record")
+            raise ValueError("A versioned simulation snapshot must first be imported into Wabi Ledger")
         snapshot = copy.deepcopy(selected["data"])
         by_ref = {(r["id"], r["revision"]): r for r in all_records}
         context_refs = snapshot.get("context_refs", {})
@@ -125,18 +125,18 @@ class MechanicalBridge:
         return snapshot
 
     def context(self):
-        # The immutable Wabi Record store also contains records from offline
+        # The immutable Wabi Ledger store also contains records from offline
         # acceptance runs. Exclude those exact run families before applying
         # recency limits, or they can crowd current engineering evidence out
         # of the PI context. Canonical history remains untouched.
         exclusions = json.loads(_CONTEXT_EXCLUSIONS.read_text(encoding="utf-8"))
         if exclusions.get("schema_version") != "1.0" or exclusions.get("project_id") != self.project_id:
-            raise ValueError("Invalid Wabi Record agent-context exclusion manifest")
+            raise ValueError("Invalid Wabi Ledger agent-context exclusion manifest")
         excluded_runs = tuple(exclusions.get("excluded_run_ids", []))
         if (not excluded_runs
                 or any(not isinstance(run_id, str) or not run_id.startswith("cube-") for run_id in excluded_runs)
                 or len(set(excluded_runs)) != len(excluded_runs)):
-            raise ValueError("Invalid Wabi Record agent-context excluded run IDs")
+            raise ValueError("Invalid Wabi Ledger agent-context excluded run IDs")
         records = self.store.records(self.project_id)
         context = self.store.context(self.project_id, max_designs=len(records), max_evidence=len(records),
             kinds=["design", "design_candidate", "design_proposal", "simulation_run", "design_policy", "iteration", "analysis_result"],
@@ -153,7 +153,7 @@ class MechanicalBridge:
         source_snapshot = next((r for r in all_visible if r["kind"] == "simulation_snapshot"
                                 and r["id"] == self.snapshot_id and r["revision"] == self.snapshot_revision), None)
         if source_snapshot is None:
-            raise ValueError("Agent context does not contain the selected Wabi Record snapshot")
+            raise ValueError("Agent context does not contain the selected Wabi Ledger snapshot")
         language_ref = source_snapshot["data"].get("language_profile_ref")
         if language_ref:
             language_profile = next((r for r in records if r["id"] == language_ref.get("id")

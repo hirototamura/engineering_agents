@@ -1,6 +1,6 @@
 """Catalogue Cube configurations and run a fixed BOM-reference assessment.
 
-Example (from engineering_agents, with the current Wabi Record package on PYTHONPATH):
+Example (from engineering_agents, with the current Wabi Ledger package on PYTHONPATH):
   python -m tools.run_cube_bom_reference --store ../wabi_record/projects/balancing-cube/store \
     --bom ../wabi_record/projects/balancing-cube/references/remrc_bom_20261021.json \
     --output experiments/balancing_cube/results/remrc-bom-reference-20261021
@@ -17,8 +17,8 @@ import platform
 import sys
 import zipfile
 
-from integrations.wabi_record._package import record_module
-from integrations.wabi_record.mechanical_bridge import MechanicalBridge, atomic_json
+from integrations.wabi_ledger._package import record_module
+from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge, atomic_json
 from scenario.balancing_cube.adapter import BalancingCubeAdapter
 from scenario.balancing_cube.bom_reference import (
     REVISION, REVIEWED, LOWER, PART_NAMES, build_reference, compare_requirements, component_for, hold_diagnostic,

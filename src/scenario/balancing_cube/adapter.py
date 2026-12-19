@@ -7,7 +7,7 @@ from pathlib import Path
 import time
 from typing import Protocol
 
-from integrations.wabi_record._package import record_module
+from integrations.wabi_ledger._package import record_module
 from .design import compile_controller, compile_mechanical, digest, trial_matrix
 from .evaluation import aggregate, paired_metrics, screening, requirement_mode
 

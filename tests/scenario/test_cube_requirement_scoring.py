@@ -4,15 +4,15 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("wabi_record.cube_scoring", reason="The current evaluator requires the Wabi Record checkout")
+pytest.importorskip("wabi_ledger.cube_scoring", reason="The current evaluator requires the Wabi Ledger checkout")
 
-from integrations.wabi_record.mechanical_bridge import MechanicalBridge
+from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge
 from scenario.balancing_cube.adapter import BalancingCubeAdapter
 from scenario.balancing_cube.evaluation import aggregate, selection_key
 from scenario.balancing_cube.memory import EngineeringMemory
 
 WORKSPACE = Path(__file__).resolve().parents[3]
-STORE = Path(os.environ.get("EA_WABI_RECORD_STORE", WORKSPACE / "wabi_record/projects/balancing-cube/store"))
+STORE = Path(os.environ.get("EA_WABI_LEDGER_STORE", WORKSPACE / "wabi_record/projects/balancing-cube/store"))
 
 
 @pytest.fixture(scope="module")
@@ -79,7 +79,7 @@ def test_feedback_keeps_worst_case_values_without_repeating_every_rule(snapshot)
     assert len(result["requirement_evaluation"]["cases"]) == 2
 
 
-def test_reset_freezes_wabi_record_evaluator_sources(snapshot, monkeypatch):
+def test_reset_freezes_wabi_ledger_evaluator_sources(snapshot, monkeypatch):
     adapter = BalancingCubeAdapter(snapshot)
     original = Path.read_bytes
     monkeypatch.setattr(Path, "read_bytes", lambda p: b"altered evaluator" if p.name == "cube_scoring.py" else original(p))
@@ -125,9 +125,9 @@ def test_memory_does_not_choose_legacy_positive_score_as_new_contract_best(tmp_p
 
 def test_event_window_matrix_and_rollout_keep_applied_profile_and_score_to_its_end(snapshot, monkeypatch):
     from environment.mujoco import backend
-    from wabi_record import cube_scoring
+    from wabi_ledger import cube_scoring
     if not hasattr(cube_scoring, "hold_case_measurements"):
-        pytest.skip("The proposed event window requires the Wabi Record hold-disturbance change")
+        pytest.skip("The proposed event window requires the Wabi Ledger hold-disturbance change")
     from copy import deepcopy
     from scenario.balancing_cube.design import trial_matrix
 
@@ -175,9 +175,9 @@ def test_event_window_matrix_and_rollout_keep_applied_profile_and_score_to_its_e
 def test_native_pulses_start_at_three_seconds_and_run_to_six(snapshot, monkeypatch):
     mujoco = pytest.importorskip("mujoco")
     from environment.mujoco.backend import native_rollout
-    from wabi_record import cube_scoring
+    from wabi_ledger import cube_scoring
     if not hasattr(cube_scoring, "hold_window"):
-        pytest.skip("The disturbance protocol requires the Wabi Record hold-disturbance change")
+        pytest.skip("The disturbance protocol requires the Wabi Ledger hold-disturbance change")
 
     conditions = snapshot["plan"]["validation"]["conditions"]
     profiles = {c["id"]: {**c["disturbances"][0], "start_s": 3.} for c in conditions}

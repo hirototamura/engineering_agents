@@ -1,6 +1,6 @@
 # Architecture and ownership
 
-The framework coordinates engineering work; each scenario owns the meaning of its world and evidence. The intended dependency direction is `tools → scenario → environment → core`; scenarios call `integrations/wabi_record` for records and authority. Keep LLM calls, personas, and policy decisions out of simulator implementations.
+The framework coordinates engineering work; each scenario owns the meaning of its world and evidence. The intended dependency direction is `tools → scenario → environment → core`; scenarios call `integrations/wabi_ledger` for records and authority. Keep LLM calls, personas, and policy decisions out of simulator implementations.
 
 ## Intended layers and current coupling
 
@@ -30,7 +30,7 @@ The environment layout, simulator classes, and agent/evaluation flow are defined
 - `scenario/<name>` owns configuration interpretation, lifecycle, design variables, evaluation, and scenario-specific contracts. `scenario/agents` implements the scrubber and SSOS teams.
 - `environment` owns model state, physical or mock transitions, backend operations, units, and telemetry boundaries.
 - `core/agents`, `core/llm`, `core/event_log.py`, and `core/storage` provide shared agent, provider, and persistence primitives.
-- `integrations/wabi_record` translates provenance and resolves the cube's authoritative revisioned context.
+- `integrations/wabi_ledger` translates provenance and resolves the cube's authoritative revisioned context.
 
 This is an ownership rule, not a claim that every current type is domain-neutral. For example, `environment/protocol.py` contains scrubber-specific telemetry and commands; `core/scenario.py` and `core/agents/types.py` import environment types. [SSOS](scenarios/ssos_eclss_loop/implementation.md) uses its own backend protocol, and [balancing cube](scenarios/balancing_cube/implementation.md) has a separate design adapter.
 

@@ -34,7 +34,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "scenario.balancing_cube" = ["scenario.yaml"]
-"integrations.wabi_record" = ["agent_context_exclusions.json"]
+"integrations.wabi_ledger" = ["agent_context_exclusions.json"]
 "environment.mujoco" = ["legacy_source_manifest.json"]
 "tools" = ["cube_bom_report.html"]
 "tools.isaac_analysis" = ["reading.css"]

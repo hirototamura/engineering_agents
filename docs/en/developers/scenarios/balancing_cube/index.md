@@ -1,6 +1,6 @@
 # Develop balancing cube
 
-`balancing_cube` develops mechanical and control proposals for a reaction-wheel cube against revisioned Wabi Record inputs and deterministic numerical evidence. It is one engineering instance, alongside [scrubber](../scrubber_degradation/index.md) and [SSOS](../ssos_eclss_loop/index.md).
+`balancing_cube` develops mechanical and control proposals for a reaction-wheel cube against revisioned Wabi Ledger inputs and deterministic numerical evidence. It is one engineering instance, alongside [scrubber](../scrubber_degradation/index.md) and [SSOS](../ssos_eclss_loop/index.md).
 
 Use [implementation](implementation.md) to change SSOT resolution, compilation, design rounds, workflows, memory, or synchronization. Use [evaluation](evaluation.md) to change screening, aggregation, or numerical agreement. Public prerequisites, commands, and result interpretation belong to the [user guide](../../../users/scenarios/balancing_cube/index.md).
 
@@ -12,7 +12,7 @@ Use [implementation](implementation.md) to change SSOT resolution, compilation, 
 - `loop.py`: reference evaluation, proposal rounds, budgets, factorial comparisons, selection, and publication.
 - `workflow.py` and `memory.py`: specialist handoffs, bounded prompt context, and evidence-linked episodes.
 - `environment/mujoco`: native and MJX execution, model construction, contact, and control.
-- `integrations/wabi_record/mechanical_bridge.py`: exact input revisions, context projection, and durable delivery.
+- `integrations/wabi_ledger/mechanical_bridge.py`: exact input revisions, context projection, and durable delivery.
 
 The normal scenario supports native MuJoCo CPU and MJX GPU paths. `isaac_*` modules and `environment/isaac` support separate conversion, campaign, and analysis work; Isaac is not a normal backend accepted by this scenario runner. Keep numerical-development evidence and any historical campaign claims separate.
 

@@ -109,7 +109,7 @@ def export(dataset, report, output):
     page = report.read_text()
     if '/home/' in page or '/Users/' in page:
         raise ValueError('Report contains a local host path')
-    page = page.replace('<a href="#">Wabi Record / Engineering Agents</a>', '<a href="/en/">Wabi Record / Engineering Agents</a><a href="/isaac/viewer/">Filterable campaign viewer</a>')
+    page = page.replace('<a href="#">Wabi Ledger / Engineering Agents</a>', '<a href="/en/">Wabi Ledger / Engineering Agents</a><a href="/isaac/viewer/">Filterable campaign viewer</a>')
     (output / 'report/index.html').write_text(page)
     receipt = {'schema_version': 1, 'scope': manifest['scope'], 'source_cache_sha256': manifest['source_cache_sha256'],
                'source_report_sha256': sha(report.read_bytes()), 'published_report_sha256': sha(page.encode()),

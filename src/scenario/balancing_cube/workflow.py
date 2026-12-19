@@ -15,7 +15,7 @@ import time
 
 from core.llm.base import invoke_llm
 from core.llm.parsing import parse_json_response, strip_thinking_tags
-from integrations.wabi_record.mechanical_bridge import atomic_json
+from integrations.wabi_ledger.mechanical_bridge import atomic_json
 from .design import digest
 
 REFERENCE = "https://arxiv.org/abs/2610.12176"

@@ -15,11 +15,11 @@ fi
 (cd "$runtime/hermes-agent"; uv sync --frozen --python 3.14.7)
 uv venv --allow-existing --python 3.12.14 "$workspace/.venv"
 uv pip install --python "$workspace/.venv/bin/python" -r "$here/development-linux-py312.txt"
-wabi_record_checkout="$workspace/wabi_record"
-if [[ ! -d "$wabi_record_checkout" && -d "$workspace/one-piece" ]]; then
-  wabi_record_checkout="$workspace/one-piece"
+wabi_ledger_checkout="$workspace/wabi_record"
+if [[ ! -d "$wabi_ledger_checkout" && -d "$workspace/one-piece" ]]; then
+  wabi_ledger_checkout="$workspace/one-piece"
 fi
-uv pip install --python "$workspace/.venv/bin/python" --no-deps -e "$workspace/engineering_agents" -e "$wabi_record_checkout"
+uv pip install --python "$workspace/.venv/bin/python" --no-deps -e "$workspace/engineering_agents" -e "$wabi_ledger_checkout"
 uv venv --allow-existing --python 3.11.16 "$runtime/graphics"
 uv pip install --python "$runtime/graphics/bin/python" bpy==4.5.3
 

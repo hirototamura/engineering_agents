@@ -12,6 +12,6 @@ Each bundled scenario is a complete instance with its own system, design space, 
 
 ## Balancing cube
 
-[Balancing cube](balancing_cube/index.md) evaluates mechanical designs against frozen Wabi Record requirements. It separates candidate screening, CPU/GPU numerical validation, and optional Isaac campaigns. It needs an existing SSOT store and optional simulation dependencies; physical validation remains outside the shipped evidence.
+[Balancing cube](balancing_cube/index.md) evaluates mechanical designs against frozen Wabi Ledger requirements. It separates candidate screening, CPU/GPU numerical validation, and optional Isaac campaigns. It needs an existing SSOT store and optional simulation dependencies; physical validation remains outside the shipped evidence.
 
 The [quickstart](../quickstart.md) selects ECLSS mock solely to demonstrate a local design handoff. To implement another domain, follow [developer scenario guidance](../../developers/guides/add-scenario.md); external scenario loading is not implemented.

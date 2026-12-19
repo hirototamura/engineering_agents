@@ -7,7 +7,7 @@ Prepare the [SSOT store and dependencies](configuration.md) first. Use a new run
 ```bash
 PYTHONPATH=src python -m tools.cli run balancing_cube \
   --design-mode none --backend mujoco_cpu \
-  --set ssot.path=/path/to/wabi-record-store \
+  --set ssot.path=/path/to/wabi-ledger-store \
   --run-id cube-reference-01 --dry-run --json
 ```
 
@@ -17,7 +17,7 @@ To search, select `--design-mode llm` with a reachable service and explicit budg
 
 ## Run the reviewed hold and disturbance tests
 
-Use the Wabi Record checkout and evaluator that contain the [change request and preview setup](https://github.com/hirototamura/wabi_record/blob/3c16f43f19f9799d1666e02c68b32ff1d305d9f7/docs/en/cube_hold_disturbance_change.md). Run the frozen design command with the isolated preview store, a new run ID, and `--set ssot.snapshot_revision=hold-disturbance-reviewed-20261212-1`. Check the scored release and pulse cases in `validation/result.json`. Screening and validation use the same windows on the numerical corner-000 model. Both disturbance trials apply torque at 3.00 s and run to 6.00 s if they maintain support. The result records keep the full-trial summary and the scored hold-window measurements separately.
+Use the Wabi Ledger checkout and evaluator that contain the [change request and preview setup](https://github.com/hirototamura/wabi_record/blob/3c16f43f19f9799d1666e02c68b32ff1d305d9f7/docs/en/cube_hold_disturbance_change.md). Run the frozen design command with the isolated preview store, a new run ID, and `--set ssot.snapshot_revision=hold-disturbance-reviewed-20261212-1`. Check the scored release and pulse cases in `validation/result.json`. Screening and validation use the same windows on the numerical corner-000 model. Both disturbance trials apply torque at 3.00 s and run to 6.00 s if they maintain support. The result records keep the full-trial summary and the scored hold-window measurements separately.
 
 ## Prepare Isaac evidence
 
@@ -25,7 +25,7 @@ Isaac is a separate measured campaign path. Export uses the Engineering Agents e
 
 ```bash
 PYTHONPATH=src python -m tools.cli isaac prepare export \
-  --store /path/to/wabi-record-store --output /path/to/new-isaac-input \
+  --store /path/to/wabi-ledger-store --output /path/to/new-isaac-input \
   --snapshot-revision bottom-corner-000-20261017-3
 CUDA_VISIBLE_DEVICES=GPU-REPLACE_WITH_ALLOCATED_UUID PYTHONPATH=src python -m tools.cli isaac prepare convert /path/to/new-isaac-input \
   --python /path/to/isaac-python

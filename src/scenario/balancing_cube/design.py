@@ -6,7 +6,7 @@ import hashlib
 import json
 import math
 
-from integrations.wabi_record._package import record_module
+from integrations.wabi_ledger._package import record_module
 
 MECHANICAL_BOUNDS = {
     "side_m": (0.14, 0.22), "print_mass_ref_kg": (0.08, 0.25),

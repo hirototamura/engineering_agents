@@ -7,7 +7,7 @@
 ```bash
 PYTHONPATH=src python -m tools.cli run balancing_cube \
   --design-mode none --backend mujoco_cpu \
-  --set ssot.path=/path/to/wabi-record-store \
+  --set ssot.path=/path/to/wabi-ledger-store \
   --run-id cube-reference-01 --dry-run --json
 ```
 
@@ -17,7 +17,7 @@ dry-run にもストアパスは必要ですが、ストアやシミュレータ
 
 ## レビュー済みの保持・外乱試験を実行する
 
-[改定要求と試験用ストアの準備手順](https://github.com/hirototamura/wabi_record/blob/3c16f43f19f9799d1666e02c68b32ff1d305d9f7/docs/ja/cube_hold_disturbance_change.md)を含む Wabi Record のチェックアウトと評価器を使います。凍結設計のコマンドに、別途準備した試験用ストア、新しい実行 ID、`--set ssot.snapshot_revision=hold-disturbance-reviewed-20261212-1` を指定します。`validation/result.json` で解放・外乱試験の判定を確認します。数値モデルの頂点000に対するスクリーニングと検証には同じ評価区間を使います。外乱ありの両条件では3.00 sにトルクを加え、支持を維持できた場合は6.00 sまで実行します。結果には全試行区間の要約と保持区間の判定値をそれぞれ記録します。
+[改定要求と試験用ストアの準備手順](https://github.com/hirototamura/wabi_record/blob/3c16f43f19f9799d1666e02c68b32ff1d305d9f7/docs/ja/cube_hold_disturbance_change.md)を含む Wabi Ledger のチェックアウトと評価器を使います。凍結設計のコマンドに、別途準備した試験用ストア、新しい実行 ID、`--set ssot.snapshot_revision=hold-disturbance-reviewed-20261212-1` を指定します。`validation/result.json` で解放・外乱試験の判定を確認します。数値モデルの頂点000に対するスクリーニングと検証には同じ評価区間を使います。外乱ありの両条件では3.00 sにトルクを加え、支持を維持できた場合は6.00 sまで実行します。結果には全試行区間の要約と保持区間の判定値をそれぞれ記録します。
 
 ## Isaac の証拠を準備する
 
@@ -25,7 +25,7 @@ Isaac は別の測定キャンペーンです。export は Engineering Agents �
 
 ```bash
 PYTHONPATH=src python -m tools.cli isaac prepare export \
-  --store /path/to/wabi-record-store --output /path/to/new-isaac-input \
+  --store /path/to/wabi-ledger-store --output /path/to/new-isaac-input \
   --snapshot-revision bottom-corner-000-20261017-3
 CUDA_VISIBLE_DEVICES=GPU-REPLACE_WITH_ALLOCATED_UUID PYTHONPATH=src python -m tools.cli isaac prepare convert /path/to/new-isaac-input \
   --python /path/to/isaac-python

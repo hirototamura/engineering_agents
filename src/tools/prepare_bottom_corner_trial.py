@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
-from integrations.wabi_record._package import record_module
+from integrations.wabi_ledger._package import record_module
 
 REVISION = "bottom-corner-000-20261017-3"
 PROJECT = "balancing-cube"
@@ -181,7 +181,7 @@ def main():
         check = store.check(PROJECT)
         (args.output / "import-receipt.json").write_text(json.dumps({"import": result, "check": check}, indent=2) + "\n")
         if not check["ok"]:
-            raise RuntimeError("Wabi Record check failed")
+            raise RuntimeError("Wabi Ledger check failed")
         print(json.dumps({"import": result, "check": check}, indent=2))
 
 

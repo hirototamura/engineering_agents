@@ -32,7 +32,7 @@ def geometry(config):
 
 
 def compare(store_path, output):
-    from integrations.wabi_record.mechanical_bridge import MechanicalBridge
+    from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge
     from environment.mujoco.backend import native_rollout
     from scenario.balancing_cube.adapter import BalancingCubeAdapter
     from tools.prepare_bottom_corner_trial import REVISION

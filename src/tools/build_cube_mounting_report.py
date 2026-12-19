@@ -60,7 +60,7 @@ def build(study_root, run_dir, previous_result):
         def t(en, ja): return en if lang == "en" else ja
         title = t("First trial: lower-face reaction wheels", "初回試験：リアクションホイールを下側3面へ")
         other = "bottom-corner-trial-report.ja.html" if lang == "en" else "bottom-corner-trial-report.html"
-        parts = [f'<header>Wabi Record / Engineering Agents · 17 October 2026 <a href="{other}">{t("日本語", "English")}</a></header>',
+        parts = [f'<header>Wabi Ledger / Engineering Agents · 17 October 2026 <a href="{other}">{t("日本語", "English")}</a></header>',
             f'<main><h1>{title}</h1>',
             '<p class="lead">'+t("The mission covers all eight corners. This first trial implements corner 000, with fixed wheels on the three faces that meet at that corner.", "ミッションは8頂点すべてでの倒立保持です。初回試験は頂点000を対象とし、その頂点に接する3面にホイールを固定します。")+'</p>',
             '<p class="verdict">'+t(f"{passes(selected)} native MuJoCo development cases and {passes(validation)} existing confirmation cases passed. Representative native MuJoCo–MJX comparisons: {fixture_passes} passed, including cases that correctly lost balance. Hardware and the other seven corners remain unverified.", f"ネイティブMuJoCoで開発条件{passes(selected)}件、既存の確認条件{passes(validation)}件が合格しました。代表ケースのネイティブMuJoCo–MJX整合は{fixture_passes}件で成立し、想定どおり倒立を失うケースも含みます。実機と残り7頂点は未検証です。")+'</p>',

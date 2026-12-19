@@ -1,4 +1,4 @@
-"""Lossless, bounded migration of the completed cube campaign into Wabi Record.
+"""Lossless, bounded migration of the completed cube campaign into Wabi Ledger.
 
 No simulator is run and no source is edited. Detailed trial rows and historical
 half-timestep adjudication remain content-addressed artifacts. Canonical records
@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from integrations.wabi_record._package import record_module
+from integrations.wabi_ledger._package import record_module
 
 PROJECT_ID = "balancing-cube"
 SNAPSHOT_ID = "cube.simulation.snapshot"

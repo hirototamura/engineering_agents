@@ -4,7 +4,7 @@
 
 ## Complete numerical evidence
 
-`screening()` applies supported comparison operators to contract metrics and requires completed simulation for the declared duration. Numeric inequalities reject booleans and non-finite values. `aggregate()` requires exactly the expected unique `(domain_id, condition_id, seed)` matrix and rejects empty/non-finite evidence. The default uses the Wabi Record requirement shortfall contract described below. Historical snapshots without that method retain their frozen RMS/torque-penalty formula. Neither mode permits candidate changes to gates or trial conditions.
+`screening()` applies supported comparison operators to contract metrics and requires completed simulation for the declared duration. Numeric inequalities reject booleans and non-finite values. `aggregate()` requires exactly the expected unique `(domain_id, condition_id, seed)` matrix and rejects empty/non-finite evidence. The default uses the Wabi Ledger requirement shortfall contract described below. Historical snapshots without that method retain their frozen RMS/torque-penalty formula. Neither mode permits candidate changes to gates or trial conditions.
 
 The aggregate's CPU verification flag identifies completed numerical evidence under this contract, not universal engineering acceptance or physical validation. GPU verification additionally requires every paired comparison to pass.
 
@@ -16,7 +16,7 @@ A metric near a screening gate makes agreement inconclusive. The current compari
 
 ## Requirement shortfall contract
 
-The default snapshot is `requirement-scoring-20261115-2`. Wabi Record owns the exact requirement rules and `wabi_record.scoring` / `wabi_record.cube_scoring` implementation. For an upper limit use `max(0,x/L-1)`; for a lower limit use `max(0,1-x/L)`. A mandatory violation fails the result regardless of other performance. Unjudged data never establishes a pass. The maximum deficit D across requirements and cases is minimized; `score=-D` preserves the higher-is-better scalar interface. In-scope pass precedes fail, and sufficient performances tie at zero. No KDP values or extra precision/margins earn rewards.
+The default snapshot is `requirement-scoring-20261115-2`. Wabi Ledger owns the exact requirement rules and `wabi_ledger.scoring` / `wabi_ledger.cube_scoring` implementation. For an upper limit use `max(0,x/L-1)`; for a lower limit use `max(0,1-x/L)`. A mandatory violation fails the result regardless of other performance. Unjudged data never establishes a pass. The maximum deficit D across requirements and cases is minimized; `score=-D` preserves the higher-is-better scalar interface. In-scope pass precedes fail, and sufficient performances tie at zero. No KDP values or extra precision/margins earn rewards.
 
 Current simulation proxies cover R-HOLD, R-TILT, R-RMS and R-DRIFT over the first 10 s after release. RMS is a time-weighted trapezoidal integral of squared tilt, with interpolation at the 10 s endpoint. The corner-000 plant/controller and development case matrices are retained. The 12 numerical cases do not establish eight-corner operation or a 9-of-10 hardware repeatability result. Other requirements/constraints remain unjudged, including electrical, thermal, manufacturing and corner-identification evidence.
 

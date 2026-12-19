@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import copy
 
-from integrations.wabi_record._package import record_module
+from integrations.wabi_ledger._package import record_module
 
 TRACE_REVISION = "trace-20261010-2"
 ACTIVE_SNAPSHOT_REVISION = "fixed-dt-mvp-2"

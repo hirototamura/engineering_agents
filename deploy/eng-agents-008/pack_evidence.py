@@ -9,7 +9,7 @@ import zipfile
 
 from restore_workspace import RECORD_DIRECTORY, _record_directory
 
-RECORD_PACK = "wabi-record-evidence-objects"
+RECORD_PACK = "wabi-ledger-evidence-objects"
 PACKS = {
     "engineering-agents-results": [
         "engineering_agents/experiments/eclss/results",

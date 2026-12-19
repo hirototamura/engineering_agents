@@ -1,16 +1,16 @@
 # バランシングキューブを設定する
 
-同梱入力は `src/scenario/balancing_cube/scenario.yaml` です。project `balancing-cube`、snapshot `cube.simulation.snapshot`、revision `requirement-scoring-20261115-2` を選びます。このリビジョンがある既存の Wabi Record ストアを `--set ssot.path=/path/to/store` で指定します。パッケージはストアを同梱・復元しません。
+同梱入力は `src/scenario/balancing_cube/scenario.yaml` です。project `balancing-cube`、snapshot `cube.simulation.snapshot`、revision `requirement-scoring-20261115-2` を選びます。このリビジョンがある既存の Wabi Ledger ストアを `--set ssot.path=/path/to/store` で指定します。パッケージはストアを同梱・復元しません。
 
 ## 必要な機能を導入する
 
-[Wabi Record](https://github.com/hirototamura/wabi_record) を Engineering Agents と同じ親ディレクトリにクローンし、同じ Python 環境にインストールします。
+[Wabi Ledger](https://github.com/hirototamura/wabi_record) を Engineering Agents と同じ親ディレクトリにクローンし、同じ Python 環境にインストールします。
 
 ```bash
 python -m pip install -e '.[mujoco]' -e ../wabi_record
 ```
 
-`ssot.path` には `../wabi_record/projects/balancing-cube/store`、または選択したスナップショットを含むストアを指定します。現行のチェックアウトには、採用済みの評価レコードと `wabi_record.cube_scoring` が含まれています。[評価契約](../../../developers/scenarios/balancing_cube/evaluation.md)を参照してください。
+`ssot.path` には `../wabi_record/projects/balancing-cube/store`、または選択したスナップショットを含むストアを指定します。現行のチェックアウトには、採用済みの評価レコードと `wabi_ledger.cube_scoring` が含まれています。[評価契約](../../../developers/scenarios/balancing_cube/evaluation.md)を参照してください。
 
 `onepiece` extra は、固定版 wheel を使って過去のスナップショットを別環境で再現するためのものです。MJX には `gpu` extra と対応する CUDA 環境が、Isaac には専用ランタイムと変換ツールが必要です。[開発者向け環境準備](../../../developers/setup.md)を参照してください。
 
