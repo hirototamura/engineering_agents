@@ -109,7 +109,7 @@ def export(dataset, report, output):
     page = report.read_text()
     if '/home/' in page or '/Users/' in page:
         raise ValueError('Report contains a local host path')
-    page = page.replace('<a href="#">Wabi Ledger / Engineering Agents</a>', '<a href="/en/">Wabi Ledger / Engineering Agents</a><a href="/isaac/viewer/">Filterable campaign viewer</a>')
+    page = link_report_header(page)
     (output / 'report/index.html').write_text(page)
     receipt = {'schema_version': 1, 'scope': manifest['scope'], 'source_cache_sha256': manifest['source_cache_sha256'],
                'source_report_sha256': sha(report.read_bytes()), 'published_report_sha256': sha(page.encode()),
@@ -117,6 +117,19 @@ def export(dataset, report, output):
                'manifest_sha256': sha(content), 'compressed_files': files}
     (output / 'publication.json').write_bytes(encode(receipt))
     print('Web export:', output, sum(p.stat().st_size for p in output.rglob('*') if p.is_file()), 'bytes', flush=True)
+
+
+# Audited reports carry the record core name that was current when they were made.
+REPORT_HEADER = re.compile(r'<a href="#">(One-Piece|Wabi Record|Wabi Ledger) / Engineering Agents</a>')
+
+
+def link_report_header(page):
+    """Link the audited report header to the site and the campaign viewer."""
+    page, count = REPORT_HEADER.subn(
+        '<a href="/en/">Wabi Ledger / Engineering Agents</a><a href="/isaac/viewer/">Filterable campaign viewer</a>', page, count=1)
+    if count != 1:
+        raise ValueError('Report header not found; cannot add site navigation')
+    return page
 
 
 if __name__ == '__main__':

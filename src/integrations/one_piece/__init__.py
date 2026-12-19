@@ -1,4 +1,4 @@
-"""Compatibility imports for the former Wabi Ledger integration path."""
+"""Compatibility imports for the original `integrations.one_piece` path."""
 
 import importlib
 import sys
