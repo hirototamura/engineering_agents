@@ -6,8 +6,6 @@ import hashlib
 import json
 import math
 
-from integrations.wabi_record._package import record_module
-
 MECHANICAL_BOUNDS = {
     "side_m": (0.14, 0.22), "print_mass_ref_kg": (0.08, 0.25),
     "wheel_mass_kg": (0.035, 0.09), "wheel_radius_ratio": (0.23, 0.40),
@@ -135,7 +133,7 @@ def trial_matrix(config, snapshot, candidate_id, stage="exploration"):
         for condition in partition["conditions"]:
             duration = screening["required_duration_s"]
             if "hold_window" in screening:
-                hold_window = record_module("cube_scoring").hold_window
+                from onepiece.cube_scoring import hold_window
                 _, duration = hold_window(contract, condition.get("disturbances"),
                                           control_period_s=cfg["physics"]["control_period_s"])
             for seed in partition["seeds"]:

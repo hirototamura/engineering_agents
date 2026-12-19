@@ -11,8 +11,9 @@ import subprocess
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-RECORD_DIRECTORY = "wabi_record"
-LEGACY_RECORD_DIRECTORY = "one-piece"
+RECORD_DIRECTORY = "wabi_ledger"
+# Checkouts made before the repository renames, newest first.
+LEGACY_RECORD_DIRECTORIES = ("wabi_record", "one-piece")
 
 
 def run(*args):
@@ -44,14 +45,16 @@ def _legacy_tracks(archive):
 
 
 def _record_directory(workspace):
-    if not (workspace / RECORD_DIRECTORY).exists() and (workspace / LEGACY_RECORD_DIRECTORY).exists():
-        return LEGACY_RECORD_DIRECTORY
+    if not (workspace / RECORD_DIRECTORY).exists():
+        for legacy in LEGACY_RECORD_DIRECTORIES:
+            if (workspace / legacy).exists():
+                return legacy
     return RECORD_DIRECTORY
 
 
 def _current_path(rel, tracks, record_directory):
     parts = rel.parts
-    if parts and parts[0] in {RECORD_DIRECTORY, LEGACY_RECORD_DIRECTORY}:
+    if parts and parts[0] in {RECORD_DIRECTORY, *LEGACY_RECORD_DIRECTORIES}:
         return PurePosixPath(record_directory, *parts[1:])
     base = ("engineering_agents", "experiments")
     if parts[:4] == ("engineering_agents", "src", "experiments", "results"):

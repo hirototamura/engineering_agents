@@ -1,13 +1,13 @@
 ---
 description: Bound the MuJoCo ENPIRE-inspired design loop
-globs: src/scenario/balancing_cube/**,src/environment/mujoco/**,src/integrations/wabi_record/**
+globs: src/scenario/balancing_cube/**,src/environment/mujoco/**,src/integrations/wabi_ledger/**
 alwaysApply: false
 ---
 
 # MuJoCo design loop
 
-- Keep tools → scenario → environment → core; scenario owns Wabi Record integration.
-- Read requirements, KDPs and model parameters from a pinned Wabi Record revision.
+- Keep tools → scenario → environment → core; scenario owns Wabi Ledger integration.
+- Read requirements, KDPs and model parameters from a pinned Wabi Ledger revision.
 - EN (reset, verifier, constraints) stays immutable during PI/R/E iterations.
 - Automatic design variables: six mechanical parameters, motor family, three LQR Q groups and yaw gain only.
 - R, timing, sensors, actuator limits, seeds and outcome gates are not proposal fields.

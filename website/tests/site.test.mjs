@@ -34,7 +34,7 @@ test('article opens immediately and language links work without source folders',
   for (const language of ['ja', 'en']) {
     const page = built(language);
     const prefix = page.split(contentBoundary)[0];
-    assert.match(prefix, /Wabi Record \/ Engineering Agents/);
+    assert.match(prefix, /Wabi Ledger \/ Engineering Agents/);
     assert.match(prefix, /<h1>[^<]+<\/h1>\s*<figure class="cube-intro"/);
     assert.doesNotMatch(prefix, /href="(?:file:|\.\.\/|index\.ja\.html|index\.html|evidence\.json)/);
     assert.doesNotMatch(page, /<script\b[^>]*\bsrc=|<iframe\b|<base\b/);

@@ -1,6 +1,6 @@
 # アーキテクチャと責務
 
-基盤はエンジニアリング作業を調整し、各シナリオが世界と証拠の意味を持ちます。依存の設計方針は `tools → scenario → environment → core` です。シナリオは記録と権限のために `integrations/wabi_record` を呼び出します。シミュレータの実装に LLM 呼び出し、ペルソナ、方針判断を入れないでください。
+基盤はエンジニアリング作業を調整し、各シナリオが世界と証拠の意味を持ちます。依存の設計方針は `tools → scenario → environment → core` です。シナリオは記録と権限のために `integrations/wabi_ledger` を呼び出します。シミュレータの実装に LLM 呼び出し、ペルソナ、方針判断を入れないでください。
 
 ## 目標のレイヤーと現在の結合
 
@@ -30,7 +30,7 @@ flowchart TB
 - `scenario/<name>` は設定の解釈、ライフサイクル、設計変数、評価、固有の契約を持ちます。`scenario/agents` はスクラバーと SSOS のチームを実装します。
 - `environment` はモデルの状態、物理モデルやモックの遷移、バックエンド操作、単位、テレメトリの境界を持ちます。
 - `core/agents`、`core/llm`、`core/event_log.py`、`core/storage` は共有のエージェント、プロバイダ、保存の基本部品です。
-- `integrations/wabi_record` は来歴を変換し、キューブの版を固定した正本コンテキストを解決します。
+- `integrations/wabi_ledger` は来歴を変換し、キューブの版を固定した正本コンテキストを解決します。
 
 これは責務の方針であり、現行の型がすべて分野非依存という意味ではありません。例えば `environment/protocol.py` のテレメトリとコマンドはスクラバー固有で、`core/scenario.py` と `core/agents/types.py` は環境の型を読み込みます。[SSOS](scenarios/ssos_eclss_loop/implementation.md) は専用のバックエンド契約を、[バランシングキューブ](scenarios/balancing_cube/implementation.md)は別の設計アダプタを使います。
 

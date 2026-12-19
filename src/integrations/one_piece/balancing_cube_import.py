@@ -2,7 +2,7 @@
 
 import sys
 
-from integrations.wabi_record import balancing_cube_import
+from integrations.wabi_ledger import balancing_cube_import
 
 if __name__ == "__main__":
     raise SystemExit(balancing_cube_import.main())

@@ -20,11 +20,11 @@ snapshot_revision="${EA_SNAPSHOT_REVISION:-bottom-corner-000-20261017-3}"
 export EA_LLM_TRACE_DIR="$output_dir/llm-trace"
 export VLLM_MAX_MODEL_LEN=32768 VLLM_API_TIMEOUT=600
 export VLLM_TOKENIZE_PREFLIGHT=true
-wabi_record_source="$store_path/src"
-if [[ ! -d "$wabi_record_source/wabi_record" && ! -d "$wabi_record_source/onepiece" ]]; then
-  wabi_record_source="$(cd "$store_path/../../.." && pwd)/src"
+wabi_ledger_source="$store_path/src"
+if [[ ! -d "$wabi_ledger_source/wabi_ledger" && ! -d "$wabi_ledger_source/onepiece" ]]; then
+  wabi_ledger_source="$(cd "$store_path/../../.." && pwd)/src"
 fi
-export PYTHONPATH="$repo_root/src:$wabi_record_source${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$repo_root/src:$wabi_ledger_source${PYTHONPATH:+:$PYTHONPATH}"
 if [[ -n "$ea_site_packages" ]]; then export EA_SHARED_SITE_PACKAGES="$ea_site_packages"; fi
 execution_dir="${output_dir}.execution"
 mkdir -p "$execution_dir"

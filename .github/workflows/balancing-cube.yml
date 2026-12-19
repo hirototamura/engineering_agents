@@ -68,24 +68,24 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: hirototamura/wabi_record
+          repository: hirototamura/wabi_ledger
           # Pin the record-core revision used by the integration tests.
-          ref: 28acffb7ab0983a1dc9bf0db534e26e33b3bb037
-          path: wabi_record
+          ref: a28cdf63fc098b760f1fa132311a1464d8fc02e4
+          path: wabi_ledger
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Test with the current record package and store
         env:
-          EA_WABI_RECORD_STORE: wabi_record/projects/balancing-cube/store
+          EA_WABI_LEDGER_STORE: wabi_ledger/projects/balancing-cube/store
         run: |
-          python -m pip install -e '.[dev,mujoco]' ./wabi_record
+          python -m pip install -e '.[dev,mujoco]' ./wabi_ledger
           python - <<'PY'
-          from integrations.wabi_record._package import record_module
-          from integrations.wabi_record.mechanical_bridge import MechanicalBridge
-          assert record_module().__name__ == "wabi_record"
+          from integrations.wabi_ledger._package import record_module
+          from integrations.wabi_ledger.mechanical_bridge import MechanicalBridge
+          assert record_module().__name__ == "wabi_ledger"
           bridge = MechanicalBridge(
-              "wabi_record/projects/balancing-cube/store",
+              "wabi_ledger/projects/balancing-cube/store",
               snapshot_revision="requirement-scoring-20261115-2",
           )
           snapshot = next(

@@ -233,7 +233,7 @@ class EngineeringMemory:
         configs = Counter(e["configuration_digest"] for e in episodes if e["proposal"])
         payload = {
             "schema_version": SCHEMA_VERSION, "reference": REFERENCE_URL,
-            "authority": "Advisory memory data. Requirements, test conditions, thresholds and adopted baselines remain controlled by Wabi Record and humans.",
+            "authority": "Advisory memory data. Requirements, test conditions, thresholds and adopted baselines remain controlled by Wabi Ledger and humans.",
             "retrieval_strategy": "exact configuration + best measured score + recency + keyword relevant diverse failures; no embeddings",
             "episode_count": len(episodes), "selected_count": 0, "omitted_count": len(episodes),
             "max_prompt_chars": budget,

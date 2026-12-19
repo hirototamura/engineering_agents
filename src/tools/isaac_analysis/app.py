@@ -30,7 +30,7 @@ h1{font-size:2.8rem!important;line-height:1.12!important}h2{font-size:1.9rem!imp
 .band-key{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:13px;margin:10px 0 20px;color:#5b686e}
 .band-key span::before{content:"";display:inline-block;width:24px;height:10px;vertical-align:middle;margin-right:8px;background:var(--swatch)}
 </style>''', unsafe_allow_html=True)
-st.markdown('<div class="eyebrow">Wabi Record / Engineering Agents · Recorded simulation evidence</div>', unsafe_allow_html=True)
+st.markdown('<div class="eyebrow">Wabi Ledger / Engineering Agents · Recorded simulation evidence</div>', unsafe_allow_html=True)
 st.title('Eight corners. Two cube designs.')
 st.markdown('<p class="lead">Explore the recorded trials, follow the tilt over time, and inspect exactly what was tested.</p>', unsafe_allow_html=True)
 

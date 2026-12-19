@@ -1,1 +1,1 @@
-"""Top-level integration packages (Wabi Record provenance, etc.)."""
+"""Top-level integration packages (Wabi Ledger provenance, etc.)."""

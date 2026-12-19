@@ -119,7 +119,7 @@ sequenceDiagram
 
 The station's internal model step occurs between support consumption and discharge tick; the grouped EPS message above summarizes three calls, not a second physics advance.
 
-`integrations/wabi_record/client.py` exports EPS-boost recovery events by joining the event's issuer and step to its `recovery_command` message. Other recovery commands are not all exported as EPS records.
+`integrations/wabi_ledger/client.py` exports EPS-boost recovery events by joining the event's issuer and step to its `recovery_command` message. Other recovery commands are not all exported as EPS records.
 
 | Export field | Recorded input |
 | --- | --- |
